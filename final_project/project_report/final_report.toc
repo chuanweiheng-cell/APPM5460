@@ -14,8 +14,13 @@
 \contentsline {subsection}{\numberline {2.2}Stationary Solutions}{8}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Stability Analysis}{8}{subsection.2.3}%
 \contentsline {subsubsection}{\numberline {2.3.1}Linearization of the Governing Equations}{8}{subsubsection.2.3.1}%
-\contentsline {subsubsection}{\numberline {2.3.2}Spectral Stability Analysis}{9}{subsubsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.4}Bifurcation Analysis}{9}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Numerical Investigation}{9}{subsection.2.5}%
-\contentsline {section}{\numberline {3}Results and Discussion}{9}{section.3}%
-\contentsline {section}{\numberline {4}Conclusion}{9}{section.4}%
+\contentsline {paragraph}{Linearization of the Ionic Transport Equations}{9}{paragraph*.6}%
+\contentsline {paragraph}{Linearization of the Reaction Kinetics}{9}{paragraph*.7}%
+\contentsline {paragraph}{Linearization of Poisson's Equation}{10}{paragraph*.8}%
+\contentsline {paragraph}{Perturbed Boundary Conditions}{10}{paragraph*.9}%
+\contentsline {subsubsection}{\numberline {2.3.2}Spectral Stability Analysis}{10}{subsubsection.2.3.2}%
+\contentsline {paragraph}{Formulation of the Eigenvalue Problem}{10}{paragraph*.10}%
+\contentsline {paragraph}{First-Order System Formulation}{11}{paragraph*.11}%
+\contentsline {subsection}{\numberline {2.4}Bifurcation Analysis}{13}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Results and Discussion}{13}{section.3}%
+\contentsline {section}{\numberline {4}Conclusion}{13}{section.4}%

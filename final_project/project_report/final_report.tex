@@ -267,7 +267,7 @@ Dropping the hats, our nondimensionlized PNP system is
         R_{Na^+} = R_{Cl^-}
         &= 0.
     \end{aligned}
-    \label{eq:reaction}
+    \label{eq:nondim_reaction}
 \end{equation}
 
 \begin{equation}
@@ -498,17 +498,18 @@ analytical solutions become intractable.
 \subsection{Stationary Solutions}
 Stationary solutions to different regimes have been 
 discussed in \autoref{sec:existing_work} including ...
-
-\todo{Eloborate on this, add the semi-analytic inf Da ENP soln, and the equilibrium numerical PNP solution.}
+\todo{Eloborate on this, add the semi-analytic inf Da ENP soln, and the equilibrium numerical PNP solution and refrence the appropriate equation numbers.}
 
 Due to our eventual interest in electroconvective
 instabilities, however, we focus on the numerical
 stationary solutions of the full PNP system.
-In particular, we wish to retain the effects of
+In particular, we need to retain the effects of
 local charge separation and externally applied
 electric fields, as described by
 \eqref{eq:poisson} and the prescribed potential
-boundary conditions in \cref{eq:bc_left,eq:bc_right}.
+boundary conditions in \cref{eq:bc_left,eq:bc_right} that 
+\todo{Insert analytic ENP eqn number here} 
+cannot describe.
 
 Together, these equations constitute a coupled
 nonlinear boundary-value problem. For the subsequent
@@ -524,12 +525,14 @@ the spectrum of the resulting linearized operator.
 
 \subsection{Stability Analysis}
 
-Recall our system given by \eqref{eq:nondim_continuity}, 
-\eqref{eq:nondim_nernst_planck}, and \eqref{eq:nondim_poisson}. We seek a 
-stationary solution denoted by $c^*_i(x)$, and $\phi^*(x).$
-By definition, $\frac{\partial c^*_i}{\partial t}=0.$ 
-Restricting ourselves to one spatial dimension,
-the governing equations reduce to
+Recall our system given by 
+\crefrange{eq:nondim_continuity}{eq:nondim_poisson}. 
+We previously established a stationary solution in 
+\autoref{sec:existing_work} denoted by $c^*_i(x)$, and 
+$\phi^*(x).$ By definition, 
+$\frac{\partial c^*_i}{\partial t}=0.$ Restricting 
+ourselves to one spatial dimension, the governing equations 
+reduce to
 
 \begin{equation}
     0=-\frac{dJ_i^*}{dx}+R_i^*,
@@ -588,31 +591,539 @@ parameter, and $\widetilde{c}_i$ and
 $\widetilde{\phi}$ denote the respective
 perturbations.
 
-Consequently, the ionic fluxes and reaction rates
-may also be expanded about their stationary values,
+\paragraph{Linearization of the Ionic Transport Equations}
+
+\leavevmode\par
+\vspace{0.3cm}
+
+Substituting \eqref{eq:nondim_nernst_planck} into 
+\eqref{eq:nondim_continuity} and applying
+the product rule, we obtain
 
 \begin{equation}
     \begin{aligned}
-        J_i
-        &=J_i^*+\epsilon\widetilde{J}_i
-        +O(\epsilon^2),\\
-        R_i
-        &=R_i^*+\epsilon\widetilde{R}_i
-        +O(\epsilon^2).
+        \frac{\partial c_i}{\partial t}
+        &=
+        d_i\frac{\partial^2 c_i}{\partial x^2}
+        +d_iz_i\frac{\partial c_i}{\partial x}
+        \frac{\partial\phi}{\partial x}
+        +
+        d_iz_ic_i\frac{\partial^2\phi}{\partial x^2}
+        +R_i.
     \end{aligned}
-    \label{eq:flux_reaction_expansion}
+    \label{eq:expanded_transport}
 \end{equation}
 
-Substituting these expansions into the governing
-equations and retaining terms through first order
-in $\epsilon$ yields a linear system governing
-the evolution of the perturbations.
+The reaction rates may also be expanded about
+their stationary values,
+
+\begin{equation}
+    R_i=R_i^*+\epsilon\widetilde{R}_i+O(\epsilon^2).
+    \label{eq:reaction_expansion}
+\end{equation}
+
+Substituting the perturbation expansions in
+\eqref{eq:perturbation_expansion} and
+\eqref{eq:reaction_expansion} into
+\eqref{eq:expanded_transport} yields
+
+\begin{equation*}
+    \begin{aligned}
+        &\frac{\partial}{\partial t}
+        \left(c_i^*+\epsilon\widetilde{c}_i\right)\\
+        &=
+        d_i\left(
+            \frac{d^2c_i^*}{dx^2}
+            +\epsilon
+            \frac{\partial^2\widetilde{c}_i}{\partial x^2}
+        \right)\\
+        &\quad+
+        d_iz_i
+        \left(
+            \frac{dc_i^*}{dx}
+            +\epsilon
+            \frac{\partial\widetilde{c}_i}{\partial x}
+        \right)
+        \left(
+            \frac{d\phi^*}{dx}
+            +\epsilon
+            \frac{\partial\widetilde{\phi}}{\partial x}
+        \right)\\
+        &\quad+
+        d_iz_i
+        \left(c_i^*+\epsilon\widetilde{c}_i\right)
+        \left(
+            \frac{d^2\phi^*}{dx^2}
+            +\epsilon
+            \frac{\partial^2\widetilde{\phi}}{\partial x^2}
+        \right)\\
+        &\quad+
+        R_i^*+\epsilon\widetilde{R}_i
+        +O(\epsilon^2).
+    \end{aligned}
+\end{equation*}
+
+Expanding the products and collecting terms
+according to powers of $\epsilon$, we obtain
+
+\begin{equation*}
+    \begin{aligned}
+        \epsilon\frac{\partial\widetilde{c}_i}{\partial t}
+        &=
+        \cancelto{0\text{ by stationarity}}{\left(
+            d_i\frac{d^2c_i^*}{dx^2}
+            +d_iz_i\frac{d}{dx}
+            \left(c_i^*\frac{d\phi^*}{dx}\right)
+            +R_i^*
+        \right)}\\
+        &\quad+
+        \epsilon\Bigg[
+            d_i\frac{\partial^2\widetilde{c}_i}{\partial x^2}
+            +
+            d_iz_i\frac{\partial}{\partial x}
+            \left(
+                \widetilde{c}_i\frac{d\phi^*}{dx}
+                +c_i^*
+                \frac{\partial\widetilde{\phi}}{\partial x}
+            \right)
+            +\widetilde{R}_i
+        \Bigg]\\
+        &\quad+
+        \epsilon^2d_iz_i\frac{\partial}{\partial x}
+        \left(
+            \widetilde{c}_i
+            \frac{\partial\widetilde{\phi}}{\partial x}
+        \right)
+        +O(\epsilon^2),
+    \end{aligned}
+\end{equation*}
+
+where the remaining $O(\epsilon^2)$ term arises
+from the expansion of the reaction kinetics.
+
+The zeroth-order terms vanish by virtue of the
+stationary governing equations. Dividing by
+$\epsilon$ and taking the limit $\epsilon\to0$
+yields
+
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        \frac{\partial\widetilde{c}_i}{\partial t}
+        &=
+        d_i\frac{\partial^2\widetilde{c}_i}{\partial x^2}
+        +
+        d_iz_i\frac{\partial}{\partial x}
+        \left(
+            \widetilde{c}_i\frac{d\phi^*}{dx}
+            +c_i^*
+            \frac{\partial\widetilde{\phi}}{\partial x}
+        \right)
+        +\widetilde{R}_i.
+    \end{aligned}
+    }
+    \label{eq:linearized_transport}
+\end{equation}
+
+\paragraph{Linearization of the Reaction Kinetics}
+
+\leavevmode\par
+\vspace{0.3cm}
+
+For the reacting species, $H^+$ and $OH^-$,
+substituting the perturbation expansions into
+the nondimensional reaction kinetics yields
+
+\begin{equation*}
+    \begin{aligned}
+        R_{H^+}=R_{OH^-}
+        &=-\mathrm{Da}
+        \left(c_{H^+}^*+\epsilon\widetilde{c}_{H^+}\right)
+        \left(c_{OH^-}^*+\epsilon\widetilde{c}_{OH^-}\right).
+    \end{aligned}
+\end{equation*}
+
+Expanding the product and collecting terms
+according to powers of $\epsilon$,
+
+\begin{equation*}
+    \begin{aligned}
+        R_{H^+}=R_{OH^-}
+        &=
+        \underbrace{
+            -\mathrm{Da}\,c_{H^+}^*c_{OH^-}^*
+        }_{R_{H^+}^*=R_{OH^-}^*}\\
+        &\quad-
+        \epsilon\mathrm{Da}
+        \left(
+            c_{H^+}^*\widetilde{c}_{OH^-}
+            +\widetilde{c}_{H^+}c_{OH^-}^*
+        \right)\\
+        &\quad-
+        \epsilon^2\mathrm{Da}\,
+        \widetilde{c}_{H^+}\widetilde{c}_{OH^-}.
+    \end{aligned}
+\end{equation*}
+
+Comparing with \eqref{eq:reaction_expansion}
+and identifying the first-order coefficients,
+we obtain
+
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        \widetilde{R}_{H^+}
+        =\widetilde{R}_{OH^-}
+        &=-\mathrm{Da}\left(
+            c_{H^+}^*\widetilde{c}_{OH^-}
+            +\widetilde{c}_{H^+}c_{OH^-}^*
+        \right),\\
+        \widetilde{R}_{Na^+}
+        =\widetilde{R}_{Cl^-}
+        &=0.
+    \end{aligned}
+    }
+    \label{eq:linearized_reaction}
+\end{equation}
+
+\paragraph{Linearization of Poisson's Equation}
+
+\leavevmode\par
+\vspace{0.3cm}
+
+Unlike the ionic transport equations,
+\cref{eq:nondim_poisson} is inherently linear.
+Substituting the perturbation expansions in
+\eqref{eq:perturbation_expansion} and invoking
+the stationary Poisson equation yields
+
+\begin{equation}
+    -\kappa^2
+    \frac{\partial^2\widetilde{\phi}}{\partial x^2}
+    =
+    \sum_i z_i\widetilde{c}_i.
+    \label{eq:linearized_poisson}
+\end{equation}
+
+No higher-order terms arise due to the linearity
+of Poisson's equation. Its elliptic nature implies
+that it serves as a constraint relating the
+electrostatic potential perturbation to the ionic
+concentration perturbations at each instant in time.
+
+\paragraph{Perturbed Boundary Conditions}
+
+\leavevmode\par
+\vspace{0.3cm}
+
+The stationary solutions satisfy the same prescribed
+Dirichlet boundary conditions as the original
+time-dependent system. Consequently, substituting
+\eqref{eq:perturbation_expansion} into the
+nondimensionalized boundary conditions yields
+homogeneous Dirichlet boundary conditions for
+the perturbations,
+
+\begin{equation}
+    \begin{aligned}
+        \widetilde{c}_i(0,t)
+        &=\widetilde{c}_i(1,t)=0,
+        \qquad \forall i,\\
+        \widetilde{\phi}(0,t)
+        &=\widetilde{\phi}(1,t)=0.
+    \end{aligned}
+    \label{eq:perturbation_bc}
+\end{equation}
+
+Together, \cref{eq:linearized_transport,eq:linearized_reaction,eq:linearized_poisson,eq:perturbation_bc}
+constitute the complete linearized PNP system.
+
+
 
 \subsubsection{Spectral Stability Analysis}
 
-\subsection{Bifurcation Analysis}
+Analogous to the separation of variables technique
+employed in classical PDE theory, we consider a
+normal-mode representation of the perturbations
+with exponential temporal dependence,
 
-\subsection{Numerical Investigation}
+\begin{equation}
+    \begin{aligned}
+        \widetilde{c}_i(x,t)
+        &=\widehat{c}_i(x)e^{\lambda t},\\
+        \widetilde{\phi}(x,t)
+        &=\widehat{\phi}(x)e^{\lambda t},
+    \end{aligned}
+    \label{eq:normal_mode_ansatz}
+\end{equation}
+
+where $\widehat{c}_i(x)$ and $\widehat{\phi}(x)$
+describe the spatial structure of the perturbations,
+and $\lambda\in\mathbb{C}$ denotes the corresponding
+eigenvalue governing their temporal behavior.
+
+\paragraph{Formulation of the Eigenvalue Problem}
+
+\leavevmode\par
+\vspace{0.3cm}
+
+Substituting \eqref{eq:normal_mode_ansatz} into
+\eqref{eq:linearized_transport}, we obtain
+
+\begin{equation*}
+    \begin{aligned}
+        \frac{\partial}{\partial t}
+        \left(\widehat{c}_i e^{\lambda t}\right)
+        &=
+        d_i\frac{\partial^2}{\partial x^2}
+        \left(\widehat{c}_i e^{\lambda t}\right)
+        +
+        d_iz_i\frac{\partial}{\partial x}
+        \left(
+            \widehat{c}_i e^{\lambda t}
+            \frac{d\phi^*}{dx}
+            +c_i^*\frac{\partial}{\partial x}
+            \left(\widehat{\phi}e^{\lambda t}\right)
+        \right)
+        +\widehat{R}_i e^{\lambda t}.
+    \end{aligned}
+\end{equation*}
+
+Since the exponential term is independent of $x$,
+the above expression reduces to
+
+\begin{equation*}
+    \begin{aligned}
+        \lambda\widehat{c}_i e^{\lambda t}
+        &=
+        d_i\frac{d^2\widehat{c}_i}{dx^2}e^{\lambda t}
+        +
+        d_iz_i e^{\lambda t}\frac{d}{dx}
+        \left(
+            \widehat{c}_i\frac{d\phi^*}{dx}
+            +c_i^*\frac{d\widehat{\phi}}{dx}
+        \right)
+        +\widehat{R}_i e^{\lambda t}.
+    \end{aligned}
+\end{equation*}
+
+Dividing throughout by $e^{\lambda t}$ eliminates
+the temporal dependence, yielding
+
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        \lambda\widehat{c}_i
+        &=
+        d_i\frac{d^2\widehat{c}_i}{dx^2}
+        +d_iz_i\frac{d}{dx}
+        \left(
+            \widehat{c}_i\frac{d\phi^*}{dx}
+            +c_i^*\frac{d\widehat{\phi}}{dx}
+        \right)
+        +\widehat{R}_i.
+    \end{aligned}
+    }
+    \label{eq:spectral_transport}
+\end{equation}
+
+Similarly, substituting \eqref{eq:normal_mode_ansatz}
+into \eqref{eq:linearized_reaction} and cancelling
+the common exponential factor yields
+
+\begin{equation}
+    \begin{aligned}
+        \widehat{R}_{H^+}
+        =\widehat{R}_{OH^-}
+        &=-\mathrm{Da}\left(
+            c_{H^+}^*\widehat{c}_{OH^-}
+            +\widehat{c}_{H^+}c_{OH^-}^*
+        \right),\\
+        \widehat{R}_{Na^+}
+        =\widehat{R}_{Cl^-}
+        &=0.
+    \end{aligned}
+    \label{eq:spectral_reaction}
+\end{equation}
+
+Due to the absence of temporal derivatives in
+\eqref{eq:linearized_poisson}, the exponential
+terms cancel directly, yielding
+
+\begin{equation}
+    \boxed{
+        -\kappa^2\frac{d^2\widehat{\phi}}{dx^2}
+        =\sum_i z_i\widehat{c}_i.
+    }
+    \label{eq:spectral_poisson}
+\end{equation}
+
+Furthermore, substituting \eqref{eq:normal_mode_ansatz}
+into \eqref{eq:perturbation_bc} yields the homogeneous
+Dirichlet boundary conditions
+
+\begin{equation}
+    \begin{aligned}
+        \widehat{c}_i(0)
+        &=\widehat{c}_i(1)=0,
+        \qquad \forall i,\\
+        \widehat{\phi}(0)
+        &=\widehat{\phi}(1)=0.
+    \end{aligned}
+    \label{eq:spectral_bc}
+\end{equation}
+
+Together, \crefrange{eq:spectral_transport}{eq:spectral_bc}
+ constitute a
+coupled system of five second-order linear ODEs
+in five unknown spatial functions,
+
+\begin{equation*}
+    \widehat{c}_{H^+}(x),\quad
+    \widehat{c}_{OH^-}(x),\quad
+    \widehat{c}_{Na^+}(x),\quad
+    \widehat{c}_{Cl^-}(x),\quad
+    \widehat{\phi}(x),
+\end{equation*}
+
+subject to ten homogeneous Dirichlet boundary
+conditions. The objective is to determine the
+admissible values of $\lambda$ for which the
+system admits nontrivial solutions. The real parts of the 
+eigenvalues govern the growth or decay of the corresponding 
+perturbations.
+
+\paragraph{First-Order System Formulation}
+
+\leavevmode\par
+\vspace{0.3cm}
+
+For the subsequent numerical investigation,
+it is convenient to express the coupled
+second-order ODEs as a system of first-order ODEs.
+To this end, we introduce the auxiliary variables
+
+\begin{equation}
+    q_i=\frac{d\widehat{c}_i}{dx},
+    \qquad
+    g=\frac{d\widehat{\phi}}{dx}.
+    \label{eq:spectral_auxiliary}
+\end{equation}
+
+Applying the product rule to
+\eqref{eq:spectral_transport} and rearranging
+for the second spatial derivative yields
+
+\begin{equation*}
+    \begin{aligned}
+        \frac{d^2\widehat{c}_i}{dx^2}
+        &=
+        \frac{\lambda}{d_i}\widehat{c}_i
+        -\frac{\widehat{R}_i}{d_i}
+            -z_i\left(
+            \frac{d\widehat{c}_i}{dx}
+            \frac{d\phi^*}{dx}
+            +\widehat{c}_i
+            \frac{d^2\phi^*}{dx^2}
+            +\frac{dc_i^*}{dx}
+            \frac{d\widehat{\phi}}{dx}
+            +c_i^*
+            \frac{d^2\widehat{\phi}}{dx^2}
+        \right).
+    \end{aligned}
+\end{equation*}
+
+Substituting \eqref{eq:spectral_poisson} and
+the auxiliary variables defined in
+\eqref{eq:spectral_auxiliary}, we obtain
+the first-order system
+
+\begin{equation}
+    \begin{aligned}
+        \frac{d\widehat{c}_i}{dx}
+        &=q_i,\\[4pt]
+        \frac{dq_i}{dx}
+        &=
+        \frac{\lambda}{d_i}\widehat{c}_i
+        -\frac{\widehat{R}_i}{d_i}
+            -z_i\left(
+            q_i\frac{d\phi^*}{dx}
+            +\widehat{c}_i\frac{d^2\phi^*}{dx^2}
+            +g\frac{dc_i^*}{dx}
+            -\frac{c_i^*}{\kappa^2}
+            \sum_j z_j\widehat{c}_j
+        \right),\\[4pt]
+        \frac{d\widehat{\phi}}{dx}
+        &=g,\\[4pt]
+        \frac{dg}{dx}
+        &=-\frac{1}{\kappa^2}
+        \sum_j z_j\widehat{c}_j.
+    \end{aligned}
+    \label{eq:spectral_first_order}
+\end{equation}
+
+Defining the state vector
+
+\begin{equation}
+    \bm{y}=
+    \begin{bmatrix}
+        \widehat{c}_{H^+}\\
+        \widehat{c}_{OH^-}\\
+        \widehat{c}_{Na^+}\\
+        \widehat{c}_{Cl^-}\\
+        \widehat{\phi}\\
+        q_{H^+}\\
+        q_{OH^-}\\
+        q_{Na^+}\\
+        q_{Cl^-}\\
+        g
+    \end{bmatrix},
+    \label{eq:spectral_state_vector}
+\end{equation}
+
+the coupled differential eigenvalue problem
+may be expressed in matrix form as
+
+\begin{equation}
+    \boxed{
+        \frac{d\bm{y}}{dx}
+        =\bm{A}(x;\lambda)\bm{y}
+    }
+    \label{eq:spectral_matrix_form}
+\end{equation}
+
+where $\bm{A}(x;\lambda)\in\mathbb{C}^{10\times10}$
+is the spatially varying coefficient matrix
+constructed from \eqref{eq:spectral_first_order}.
+Its coefficients depend on the stationary profiles
+$c_i^*(x)$ and $\phi^*(x)$, the physical parameters
+of the system, and the eigenvalue $\lambda$.
+
+
+
+Since the differential eigenvalue problem is
+linear and homogeneous for a prescribed $\lambda$,
+the eigenfunctions are determined only up to a
+multiplicative constant. Following the normalization
+procedure discussed by \textcite[136]{shampine2003solving},
+we introduce an additional boundary condition,
+
+\begin{equation}
+    q_{H^+}(0)
+    =
+    \frac{d\widehat{c}_{H^+}}{dx}(0)
+    =1,
+    \label{eq:spectral_normalization}
+\end{equation}
+
+provided that the corresponding derivative is
+nonzero for the eigenmode of interest. This
+normalization excludes the trivial solution and
+permits the simultaneous numerical determination
+of the eigenfunctions and eigenvalue $\lambda$.
+
+
+\subsection{Bifurcation Analysis}
 
 
 \section{Results and Discussion}
