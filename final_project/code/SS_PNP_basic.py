@@ -609,7 +609,29 @@ if __name__ == '__main__' and save_data:
         # Derived quantities
         R=R,
         I=I,
-        rho_E=rho_E
+        rho_E=rho_E,
+
+        # Dimensionless parameters
+        Da=Da,
+        kappa=kappa,
+        d=d,
+        Z=Z,
+
+        # Dimensionless boundary conditions
+        c0_hat=c0_hat,
+        cs_hat=cs_hat,
+        psi_0_hat=psi_0_hat,
+        psi_L_hat=psi_L_hat,
+
+        # Characteristic scales
+        L_star=L_star,
+        C_star=C_star,
+        D_star=D_star,
+        J_star=J_star,
+        phi_star=phi_star,
+        tau=tau,
+        I_star=I_star,
+        grad_phi_star=grad_phi_star
     )
 
     print(f'Data successfully saved to: {save_path}')

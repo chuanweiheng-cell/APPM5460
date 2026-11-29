@@ -993,7 +993,7 @@ system admits nontrivial solutions. The real parts of the
 eigenvalues govern the growth or decay of the corresponding 
 perturbations.
 
-\paragraph{First-Order System Formulation}
+\paragraph{Numerical Eigenvalue Solution via Boundary-Value Methods}
 
 \leavevmode\par
 \vspace{0.3cm}
@@ -1099,14 +1099,11 @@ Its coefficients depend on the stationary profiles
 $c_i^*(x)$ and $\phi^*(x)$, the physical parameters
 of the system, and the eigenvalue $\lambda$.
 
-
-
 Since the differential eigenvalue problem is
 linear and homogeneous for a prescribed $\lambda$,
 the eigenfunctions are determined only up to a
-multiplicative constant. Following the normalization
-procedure discussed by \textcite[136]{shampine2003solving},
-we introduce an additional boundary condition,
+multiplicative constant. As such, we introduce an 
+additional boundary condition,
 
 \begin{equation}
     q_{H^+}(0)
@@ -1116,11 +1113,53 @@ we introduce an additional boundary condition,
     \label{eq:spectral_normalization}
 \end{equation}
 
-provided that the corresponding derivative is
+in addition to \cref{eq:spectral_bc}, provided that the 
+corresponding derivative is
 nonzero for the eigenmode of interest. This
 normalization excludes the trivial solution and
 permits the simultaneous numerical determination
 of the eigenfunctions and eigenvalue $\lambda$.
+
+We solve this system using SciPy's \texttt{solve\_bvp}
+function. We first numerically obtain the stationary
+solutions to \crefrange{eq:steady_continuity}{eq:steady_poisson}.
+Using SciPy's \texttt{CubicHermiteSpline}, we reconstruct
+the continuous numerical representation of the stationary
+solutions from their values and first derivatives at
+the spatial mesh points.
+
+This allows us to evaluate the stationary profiles at
+arbitrary spatial locations, since the stationary and
+spectral boundary-value solvers employ independent
+adaptive spatial meshes. The remaining stationary
+derivatives required in \eqref{eq:spectral_first_order}
+are evaluated using the stationary governing equations.
+
+We subsequently employ \texttt{solve\_bvp} to
+simultaneously determine the eigenfunctions given
+in \eqref{eq:spectral_state_vector} and the
+corresponding eigenvalue $\lambda$, subject to
+\cref{eq:spectral_bc,eq:spectral_normalization}.
+
+\paragraph{Spatial Discretization of the Eigenvalue Problem}
+
+\leavevmode\par
+\vspace{0.3cm}
+
+A \textbf{limitation} of this numerical approach, however,
+is that each successful solve yields an individual
+eigenvalue and its corresponding eigenfunctions,
+which depend on the initial guesses supplied to the
+solver. Consequently, obtaining an eigenvalue with
+a negative real part is insufficient to establish
+the spectral stability of the stationary solution.
+
+Of particular interest are the eigenvalues with
+the largest real parts. To systematically investigate
+these eigenvalues, we consider an alternative numerical
+formulation based on the spatial discretization of
+the differential eigenvalue problem.
+
 
 
 \subsection{Bifurcation Analysis}
@@ -1131,14 +1170,15 @@ of the eigenfunctions and eigenvalue $\lambda$.
 \section{Conclusion}
 
 \section*{AI Disclosure and Usage}
-Assistance in writing
+Assistance in writing. The ODE to PDE section was largely 
+AI generated with careful vetting.
 
 Assistance in learning difficult content fast
 
 Assistance in literature review
 
-ODE to PDE section was largely AI generated with careful 
-vetting.
+Assistance in developing code
+
 
 % OPTIONAL bibliography (uncomment ONE option):
 \printbibliography              % Only cited entries
