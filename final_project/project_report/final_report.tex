@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \input{final_report_setup.tex}
 
-\title{Analysis of Multicomponent Reactive Ion Transport Systems: A Dynamical Systems Approach}
+\title{Stability \& Bifurcation Analysis of Multicomponent Acid--Base Reaction Electrolyte Transport Systems: A Dynamical Systems Approach}
 \author{Chuan Wei Heng}
 \date{\today}
 
@@ -16,12 +16,11 @@ Draft this at the end
 
 
 \section{Introduction}
-Since the summer of 2026, I began my research with 
-Professor Ankur Gupta’s laboratory, where I investigated the 
-theoretical modeling of coupled multicomponent ion transport 
-in electrolyte systems. In particular, I consider an aqueous 
-electrolyte containing hydrogen ($H^+$), hydroxide ($OH^-$), 
-sodium ($Na^+$), and chloride ($Cl^-$) ions.
+Since the summer of 2026, I began a project on modeling 
+coupled multicomponent ion transport in electrolyte 
+systems. In particular, I consider an aqueous electrolyte 
+containing hydrogen ($H^+$), hydroxide ($OH^-$), sodium 
+($Na^+$), and chloride ($Cl^-$) ions.
 
 The transport of these species is governed by diffusion and 
 electromigration, with the ions coupled through the 
@@ -1141,29 +1140,369 @@ in \eqref{eq:spectral_state_vector} and the
 corresponding eigenvalue $\lambda$, subject to
 \cref{eq:spectral_bc,eq:spectral_normalization}.
 
-\paragraph{Spatial Discretization of the Eigenvalue Problem}
+\paragraph{Finite Difference Discretization of the Eigenvalue Problem}
 
 \leavevmode\par
 \vspace{0.3cm}
 
-A \textbf{limitation} of this numerical approach, however,
-is that each successful solve yields an individual
-eigenvalue and its corresponding eigenfunctions,
-which depend on the initial guesses supplied to the
-solver. Consequently, obtaining an eigenvalue with
-a negative real part is insufficient to establish
-the spectral stability of the stationary solution.
+A \textbf{limitation} of the previous numerical boundary 
+value problem approach, however, is that each successful 
+solve yields an individual eigenvalue and its corresponding 
+eigenfunctions, with the obtained eigenpair depending on 
+the initial guesses supplied to the solver. Consequently, 
+obtaining an eigenvalue with a negative real part is 
+insufficient to establish the spectral stability of the 
+stationary solution.
 
-Of particular interest are the eigenvalues with
-the largest real parts. To systematically investigate
-these eigenvalues, we consider an alternative numerical
-formulation based on the spatial discretization of
-the differential eigenvalue problem.
+Of particular interest are the eigenvalues with the largest 
+real parts. To systematically investigate these 
+eigenvalues, we consider a standard numerical approach 
+based on finite difference discretization of the 
+differential eigenvalue problem. A similar approach was 
+employed by \textcite{oddy2005multiple} in their linear 
+stability analysis.
+
+We follow the same analytical procedure, introducing
+the perturbations in \eqref{eq:perturbation_expansion},
+linearizing \eqref{eq:expanded_transport}, and employing
+the normal-mode ansatz to obtain \eqref{eq:spectral_transport}.
+
+Rather than employing a boundary-value solver, we
+discretize the spatial domain into $N$ interior nodes,
+transforming the system of five coupled second-order
+ODEs, namely \eqref{eq:spectral_transport} for
+$i\in\{H^+,Na^+,OH^-,Cl^-\}$ and
+\eqref{eq:spectral_poisson}, into a system of $5N$
+coupled algebraic equations. The resulting system
+may then be formulated as a generalized matrix
+eigenvalue problem. Resuming from 
+
+\begin{equation*}
+    \begin{aligned}
+        \frac{d^2\widehat{c}_i}{dx^2}
+        &=
+        \frac{\lambda}{d_i}\widehat{c}_i
+        -\frac{\widehat{R}_i}{d_i}
+            -z_i\left(
+            \frac{d\widehat{c}_i}{dx}
+            \frac{d\phi^*}{dx}
+            +\widehat{c}_i
+            \frac{d^2\phi^*}{dx^2}
+            +\frac{dc_i^*}{dx}
+            \frac{d\widehat{\phi}}{dx}
+            +c_i^*
+            \frac{d^2\widehat{\phi}}{dx^2}
+        \right),
+    \end{aligned}
+\end{equation*}
+
+
+we initially consider a uniform spatial mesh consisting
+of $N$ interior nodes and two boundary nodes,
+
+\begin{equation}
+    x_j=jh,\qquad j=0,\ldots,N+1,
+    \qquad h=\frac{1}{N+1}.
+    \label{eq:spectral_spatial_mesh}
+\end{equation}
+
+Let $i$ denote the ionic species and $j$ denote the
+spatial node, such that
+
+\begin{equation*}
+    \widehat{c}_{i,j}=\widehat{c}_i(x_j),
+    \qquad
+    \widehat{\phi}_j=\widehat{\phi}(x_j).
+\end{equation*}
+
+We employ second-order central finite difference
+approximations for the spatial derivatives of the
+unknown eigenfunctions at each interior node,
+
+\begin{equation}
+    \begin{aligned}
+        \left.\frac{d^2\widehat{c}_i}{dx^2}\right|_{x_j}
+        &\approx
+        \frac{\widehat{c}_{i,j-1}-2\widehat{c}_{i,j}
+        +\widehat{c}_{i,j+1}}{h^2},\\[6pt]
+        \left.\frac{d\widehat{c}_i}{dx}\right|_{x_j}
+        &\approx
+        \frac{\widehat{c}_{i,j+1}
+        -\widehat{c}_{i,j-1}}{2h},\\[6pt]
+        \left.\frac{d^2\widehat{\phi}}{dx^2}\right|_{x_j}
+        &\approx
+        \frac{\widehat{\phi}_{j-1}-2\widehat{\phi}_j
+        +\widehat{\phi}_{j+1}}{h^2},\\[6pt]
+        \left.\frac{d\widehat{\phi}}{dx}\right|_{x_j}
+        &\approx
+        \frac{\widehat{\phi}_{j+1}
+        -\widehat{\phi}_{j-1}}{2h}.
+    \end{aligned}
+    \label{eq:spectral_fd_approximations}
+\end{equation}
+
+The stationary profiles and their spatial derivatives
+are treated as known coefficients, evaluated at each
+spatial node using the previously obtained numerical
+stationary solution.
+
+Substituting \eqref{eq:spectral_fd_approximations}
+into the spectral transport equation and neglecting
+the truncation errors yields
+
+\begin{equation*}
+    \begin{aligned}
+        &\frac{\widehat{c}_{i,j-1}-2\widehat{c}_{i,j}
+        +\widehat{c}_{i,j+1}}{h^2}\\
+        &=
+        \frac{\lambda}{d_i}\widehat{c}_{i,j}
+        -\frac{\widehat{R}_{i,j}}{d_i}\\
+        &\quad-z_i\Bigg(
+            \frac{\widehat{c}_{i,j+1}
+            -\widehat{c}_{i,j-1}}{2h}
+            (\phi^*)'_j
+            +\widehat{c}_{i,j}(\phi^*)''_j\\
+        &\qquad\qquad
+            +(c_i^*)'_j
+            \frac{\widehat{\phi}_{j+1}
+            -\widehat{\phi}_{j-1}}{2h}\\
+        &\qquad\qquad
+            +c_{i,j}^*
+            \frac{\widehat{\phi}_{j-1}
+            -2\widehat{\phi}_j
+            +\widehat{\phi}_{j+1}}{h^2}
+        \Bigg).
+    \end{aligned}
+\end{equation*}
+
+Rearranging the equation and collecting like terms 
+according to the unknown nodal values, we obtain
+
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        0={}&
+        \left(
+            \frac{1}{h^2}
+            -\frac{z_i(\phi^*)'_j}{2h}
+        \right)\widehat{c}_{i,j-1}\\[4pt]
+        &+\left(
+            -\frac{2}{h^2}
+            -\frac{\lambda}{d_i}
+            +z_i(\phi^*)''_j
+        \right)\widehat{c}_{i,j}\\[4pt]
+        &+\left(
+            \frac{1}{h^2}
+            +\frac{z_i(\phi^*)'_j}{2h}
+        \right)\widehat{c}_{i,j+1}\\[4pt]
+        &+\left(
+            \frac{z_ic_{i,j}^*}{h^2}
+            -\frac{z_i(c_i^*)'_j}{2h}
+        \right)\widehat{\phi}_{j-1}\\[4pt]
+        &-\frac{2z_ic_{i,j}^*}{h^2}
+        \widehat{\phi}_j\\[4pt]
+        &+\left(
+            \frac{z_ic_{i,j}^*}{h^2}
+            +\frac{z_i(c_i^*)'_j}{2h}
+        \right)\widehat{\phi}_{j+1}\\[4pt]
+        &+\frac{\widehat{R}_{i,j}}{d_i}.
+    \end{aligned}
+    }
+    \label{eq:spectral_fd_transport}
+\end{equation}
+
+The resulting algebraic equation is valid for each
+ionic species $i$ and each interior spatial node
+$j=1,\ldots,N$. For illustrative purposes, consider 
+$N=3$, such that $h=1/4$. Invoking the homogeneous 
+Dirichlet boundary conditions in \eqref{eq:spectral_bc}, 
+we have
+\begin{equation*}
+    \widehat{c}_{i,0}=\widehat{c}_{i,4}=0,
+    \qquad
+    \widehat{\phi}_0=\widehat{\phi}_4=0.
+\end{equation*}
+We evaluate \eqref{eq:spectral_fd_transport} at each
+interior spatial node.
+
+\vspace{1.0cm}
+
+For $j=1,$
+
+\begin{equation*}
+    \begin{aligned}
+        0={}&
+        \left(
+            \frac{1}{h^2}
+            -\frac{z_i(\phi^*)'_1}{2h}
+        \right)\cancelto{0}{\widehat{c}_{i,0}}\\[4pt]
+        &+\left(
+            -\frac{2}{h^2}
+            -\frac{\lambda}{d_i}
+            +z_i(\phi^*)''_1
+        \right)\widehat{c}_{i,1}\\[4pt]
+        &+\left(
+            \frac{1}{h^2}
+            +\frac{z_i(\phi^*)'_1}{2h}
+        \right)\widehat{c}_{i,2}\\[4pt]
+        &+\left(
+            \frac{z_ic_{i,1}^*}{h^2}
+            -\frac{z_i(c_i^*)'_1}{2h}
+        \right)\cancelto{0}{\widehat{\phi}_0}\\[4pt]
+        &-\frac{2z_ic_{i,1}^*}{h^2}
+        \widehat{\phi}_1\\[4pt]
+        &+\left(
+            \frac{z_ic_{i,1}^*}{h^2}
+            +\frac{z_i(c_i^*)'_1}{2h}
+        \right)\widehat{\phi}_2\\[4pt]
+        &+\frac{\widehat{R}_{i,1}}{d_i}.
+    \end{aligned}
+\end{equation*}
+
+For $j=2,$
+
+\begin{equation*}
+    \begin{aligned}
+        0={}&
+        \left(
+            \frac{1}{h^2}
+            -\frac{z_i(\phi^*)'_2}{2h}
+        \right)\widehat{c}_{i,1}\\[4pt]
+        &+\left(
+            -\frac{2}{h^2}
+            -\frac{\lambda}{d_i}
+            +z_i(\phi^*)''_2
+        \right)\widehat{c}_{i,2}\\[4pt]
+        &+\left(
+            \frac{1}{h^2}
+            +\frac{z_i(\phi^*)'_2}{2h}
+        \right)\widehat{c}_{i,3}\\[4pt]
+        &+\left(
+            \frac{z_ic_{i,2}^*}{h^2}
+            -\frac{z_i(c_i^*)'_2}{2h}
+        \right)\widehat{\phi}_1\\[4pt]
+        &-\frac{2z_ic_{i,2}^*}{h^2}
+        \widehat{\phi}_2\\[4pt]
+        &+\left(
+            \frac{z_ic_{i,2}^*}{h^2}
+            +\frac{z_i(c_i^*)'_2}{2h}
+        \right)\widehat{\phi}_3\\[4pt]
+        &+\frac{\widehat{R}_{i,2}}{d_i}.
+    \end{aligned}
+\end{equation*}
+
+For $j=3,$
+
+\begin{equation*}
+    \begin{aligned}
+        0={}&
+        \left(
+            \frac{1}{h^2}
+            -\frac{z_i(\phi^*)'_3}{2h}
+        \right)\widehat{c}_{i,2}\\[4pt]
+        &+\left(
+            -\frac{2}{h^2}
+            -\frac{\lambda}{d_i}
+            +z_i(\phi^*)''_3
+        \right)\widehat{c}_{i,3}\\[4pt]
+        &+\left(
+            \frac{1}{h^2}
+            +\frac{z_i(\phi^*)'_3}{2h}
+        \right)\cancelto{0}{\widehat{c}_{i,4}}\\[4pt]
+        &+\left(
+            \frac{z_ic_{i,3}^*}{h^2}
+            -\frac{z_i(c_i^*)'_3}{2h}
+        \right)\widehat{\phi}_2\\[4pt]
+        &-\frac{2z_ic_{i,3}^*}{h^2}
+        \widehat{\phi}_3\\[4pt]
+        &+\left(
+            \frac{z_ic_{i,3}^*}{h^2}
+            +\frac{z_i(c_i^*)'_3}{2h}
+        \right)\cancelto{0}{\widehat{\phi}_4}\\[4pt]
+        &+\frac{\widehat{R}_{i,3}}{d_i}.
+    \end{aligned}
+\end{equation*}
+
+Collecting the resulting algebraic equations into
+matrix form, we obtain
+
+\begin{equation}
+    \begin{aligned}
+        \bm{0}={}&
+        \begin{bmatrix}
+            -\frac{2}{h^2}-\frac{\lambda}{d_i}
+            +z_i(\phi^*)''_1
+            &
+            \frac{1}{h^2}+\frac{z_i(\phi^*)'_1}{2h}
+            &
+            0
+            \\[8pt]
+            \frac{1}{h^2}-\frac{z_i(\phi^*)'_2}{2h}
+            &
+            -\frac{2}{h^2}-\frac{\lambda}{d_i}
+            +z_i(\phi^*)''_2
+            &
+            \frac{1}{h^2}+\frac{z_i(\phi^*)'_2}{2h}
+            \\[8pt]
+            0
+            &
+            \frac{1}{h^2}-\frac{z_i(\phi^*)'_3}{2h}
+            &
+            -\frac{2}{h^2}-\frac{\lambda}{d_i}
+            +z_i(\phi^*)''_3
+        \end{bmatrix}
+        \begin{bmatrix}
+            \widehat{c}_{i,1}\\
+            \widehat{c}_{i,2}\\
+            \widehat{c}_{i,3}
+        \end{bmatrix}
+        \\[12pt]
+        &+
+        \begin{bmatrix}
+            -\frac{2z_ic_{i,1}^*}{h^2}
+            &
+            \frac{z_ic_{i,1}^*}{h^2}
+            +\frac{z_i(c_i^*)'_1}{2h}
+            &
+            0
+            \\[8pt]
+            \frac{z_ic_{i,2}^*}{h^2}
+            -\frac{z_i(c_i^*)'_2}{2h}
+            &
+            -\frac{2z_ic_{i,2}^*}{h^2}
+            &
+            \frac{z_ic_{i,2}^*}{h^2}
+            +\frac{z_i(c_i^*)'_2}{2h}
+            \\[8pt]
+            0
+            &
+            \frac{z_ic_{i,3}^*}{h^2}
+            -\frac{z_i(c_i^*)'_3}{2h}
+            &
+            -\frac{2z_ic_{i,3}^*}{h^2}
+        \end{bmatrix}
+        \begin{bmatrix}
+            \widehat{\phi}_1\\
+            \widehat{\phi}_2\\
+            \widehat{\phi}_3
+        \end{bmatrix}
+        \\[12pt]
+        &+\frac{1}{d_i}
+        \begin{bmatrix}
+            \widehat{R}_{i,1}\\
+            \widehat{R}_{i,2}\\
+            \widehat{R}_{i,3}
+        \end{bmatrix}.
+    \end{aligned}
+    \label{eq:spectral_fd_matrix_transport}
+\end{equation}
+
+
+
 
 
 
 \subsection{Bifurcation Analysis}
-
 
 \section{Results and Discussion}
 
