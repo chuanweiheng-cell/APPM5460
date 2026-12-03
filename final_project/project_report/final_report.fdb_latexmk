@@ -1,14 +1,14 @@
 # Fdb version 4
-["biber final_report"] 1795926408.61895 "final_report.bcf" "final_report.bbl" "final_report" 1795938997.67166 0
-  "final_report.bcf" 1795938997.42387 107784 9fd888b0162bb3ffb8c8d32a2d0a3254 "pdflatex"
+["biber final_report"] 0 "final_report.bcf" "final_report.bbl" "final_report" 1796260288.7262 -1
+  "final_report.bcf" 1796260288.64731 107784 9fd888b0162bb3ffb8c8d32a2d0a3254 "pdflatex"
   "references.bib" 1795677913.36008 1464 b3b14419e3acf819d9f524d4f061942e ""
   (generated)
   "final_report.bbl"
   "final_report.blg"
   (rewritten before read)
-["pdflatex"] 1795938994.76124 "/home/chuan/cuboulder/y4s1/appm5460/final_project/project_report/final_report.tex" "final_report.pdf" "final_report" 1795938997.67236 0
+["pdflatex"] 1796260287.73547 "/home/chuan/cuboulder/y4s1/appm5460/final_project/project_report/final_report.tex" "final_report.pdf" "final_report" 1796260288.72648 0
   "/etc/texmf/web2c/texmf.cnf" 1782238928.38637 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/chuan/cuboulder/y4s1/appm5460/final_project/project_report/final_report.tex" 1795938991.12903 44712 9ac08a782784e617277a20ef06a7fda9 ""
+  "/home/chuan/cuboulder/y4s1/appm5460/final_project/project_report/final_report.tex" 1796260287.55326 54481 63738f20235b64b4f778f3c6aca87a0c ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -253,12 +253,12 @@
   "figures/Electrochemical Reaction Front Diagram.png" 1795669895.73711 1367217 38e89214b8f8cc35536994495b9bffd5 ""
   "figures/membrane_vortex.png" 1795669895.80368 1240486 387e9f57b028e46833cdc9eee863d674 ""
   "figures/membraneless_vortex.png" 1795669895.8644 1233753 cc4e55b2d6fd9004e40fe6e1fda5c2ec ""
-  "final_report.aux" 1795938997.41507 13353 7b7117291cf4ac5edc70d462fb4dd5e1 "pdflatex"
+  "final_report.aux" 1796260288.64117 16145 03abbdc6b7dcbe44fe8f9104c4b01967 "pdflatex"
   "final_report.bbl" 1795926410.11538 7768 e48abc54a4f341aadf25e5312393efbc "biber final_report"
-  "final_report.out" 1795938997.419 3775 12fd95625f57252d1f7ea70460b25c80 "pdflatex"
-  "final_report.run.xml" 1795938997.43101 2361 d416dab06439afdeec408c85ccc34343 "pdflatex"
-  "final_report.tex" 1795938991.12903 44712 9ac08a782784e617277a20ef06a7fda9 ""
-  "final_report.toc" 1795938997.43101 2481 d3b2f9da8b2ca87257db05dd98259d79 "pdflatex"
+  "final_report.out" 1796260288.64117 3775 12fd95625f57252d1f7ea70460b25c80 "pdflatex"
+  "final_report.run.xml" 1796260288.64995 2361 d416dab06439afdeec408c85ccc34343 "pdflatex"
+  "final_report.tex" 1796260287.55326 54481 63738f20235b64b4f778f3c6aca87a0c ""
+  "final_report.toc" 1796260288.64995 2481 558c940e42f0c317d29a9997ef8a5996 "pdflatex"
   "final_report_setup.tex" 1795739380.08705 8326 c639457ca2cde89ec83ae480447c711c ""
   (generated)
   "final_report.aux"

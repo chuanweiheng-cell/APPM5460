@@ -22,6 +22,6 @@
 \contentsline {paragraph}{Formulation of the Eigenvalue Problem}{10}{paragraph*.10}%
 \contentsline {paragraph}{Numerical Eigenvalue Solution via Boundary-Value Methods}{11}{paragraph*.11}%
 \contentsline {paragraph}{Finite Difference Discretization of the Eigenvalue Problem}{13}{paragraph*.12}%
-\contentsline {subsection}{\numberline {2.4}Bifurcation Analysis}{16}{subsection.2.4}%
-\contentsline {section}{\numberline {3}Results and Discussion}{16}{section.3}%
-\contentsline {section}{\numberline {4}Conclusion}{16}{section.4}%
+\contentsline {subsection}{\numberline {2.4}Bifurcation Analysis}{19}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Results and Discussion}{19}{section.3}%
+\contentsline {section}{\numberline {4}Conclusion}{19}{section.4}%
