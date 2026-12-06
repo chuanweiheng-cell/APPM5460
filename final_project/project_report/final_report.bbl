@@ -80,8 +80,8 @@
       \strng{authorbibnamehash}{b96484141de51f6058a9cc147a88f44e}
       \strng{authornamehash}{b96484141de51f6058a9cc147a88f44e}
       \strng{authorfullhash}{b96484141de51f6058a9cc147a88f44e}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Scientific reports}
@@ -119,8 +119,8 @@
       \strng{authorbibnamehash}{d950f9cd7341cd560d30629fd1eecf11}
       \strng{authornamehash}{d950f9cd7341cd560d30629fd1eecf11}
       \strng{authorfullhash}{d950f9cd7341cd560d30629fd1eecf11}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Physics of Fluids}
@@ -156,8 +156,8 @@
       \strng{authorbibnamehash}{dad8ada9b0fbcbb102c282669e3f7f9c}
       \strng{authornamehash}{dad8ada9b0fbcbb102c282669e3f7f9c}
       \strng{authorfullhash}{dad8ada9b0fbcbb102c282669e3f7f9c}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Physical Review E}
@@ -190,8 +190,8 @@
       \strng{authorbibnamehash}{1be09c57552ac40089e3de245edf1b11}
       \strng{authornamehash}{1be09c57552ac40089e3de245edf1b11}
       \strng{authorfullhash}{1be09c57552ac40089e3de245edf1b11}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Physics of Fluids}
@@ -200,7 +200,33 @@
       \field{volume}{17}
       \field{year}{2005}
     \endentry
+    \entry{chatelin1983spectral}{book}{}
+      \name{author}{1}{}{%
+        {{hash=4762ef4229c47d6f7256a36a5554d380}{%
+           family={Chatelin},
+           familyi={C\bibinitperiod},
+           given={Françoise},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Academic Press}%
+      }
+      \strng{namehash}{4762ef4229c47d6f7256a36a5554d380}
+      \strng{fullhash}{4762ef4229c47d6f7256a36a5554d380}
+      \strng{bibnamehash}{4762ef4229c47d6f7256a36a5554d380}
+      \strng{authorbibnamehash}{4762ef4229c47d6f7256a36a5554d380}
+      \strng{authornamehash}{4762ef4229c47d6f7256a36a5554d380}
+      \strng{authorfullhash}{4762ef4229c47d6f7256a36a5554d380}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Spectral Approximation of Linear Operators}
+      \field{year}{1983}
+    \endentry
   \enddatalist
+  \missing{heng2026limitingposter}
+  \missing{heng2026overlimitingposter}
 \endrefsection
 \endinput
 

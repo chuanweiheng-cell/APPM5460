@@ -400,13 +400,18 @@ if __name__ == '__main__' and plot:
     plt.show()
 
 
-#%% Reconstruct and plot the perturbed concentration profiles
 
-if __name__ == '__main__':
+if __name__ == '__main__' and plot:
 
     # Perturbation magnitude and dimensionless times
     epsilon = 0.001
-    t_values = [0.0, 10.0, 50.0, 100.0, 100000.0]
+    lmbd = sol.p[0]
+
+    if abs(lmbd.real) > 1e-12:
+        tau_lmbd = 1/abs(lmbd.real)
+        t_values = tau_lmbd*np.array([0, 0.5, 1, 2, 5])
+    else:
+        t_values = np.array([0, 0.5, 1, 2, 5])
 
     # Common spatial mesh
     x_plot = np.unique(np.concatenate([
@@ -415,12 +420,9 @@ if __name__ == '__main__':
         np.linspace(0.0, 1.0, 2000)
     ]))
 
-    # Stationary concentrations
+    # Stationary concentrations and eigenfunctions
     C_eq = eq_sol(x_plot)[:4]
-
-    # Concentration eigenfunctions and eigenvalue
     C_eigen = sol.sol(x_plot)[:4]
-    lmbd = sol.p[0]
 
     species = [
         r'$H^+$',
@@ -440,45 +442,147 @@ if __name__ == '__main__':
 
     for i in range(4):
 
-        # Stationary concentration profile
-        ax[i].plot(
-            x_plot, C_eq[i],
+        # Zero deviation from the stationary solution
+        ax[i].axhline(
+            0.0,
             color='k',
             linestyle='--',
             linewidth=2,
             label='Stationary solution'
         )
 
-        # Reconstructed concentration profiles
         for t in t_values:
 
-            C_perturbed = (
-                C_eq[i]
-                + epsilon*np.real(C_eigen[i]*np.exp(lmbd*t))
+            # Concentration deviation
+            delta_C = epsilon*np.real(
+                C_eigen[i]*np.exp(lmbd*t)
             )
+
+            # Reconstructed total concentration
+            C_perturbed = C_eq[i] + delta_C
 
             ax[i].plot(
                 x_plot,
-                C_perturbed,
-                label=rf'$t={t:.1f}$'
+                delta_C,
+                label=rf'$t={t:.3f}$'
             )
 
             # Check physical admissibility
             if np.min(C_perturbed) < -1e-8:
                 print(
                     f'Warning: Negative concentration for '
-                    f'{species[i]} at t={t:.1f}. '
+                    f'{species[i]} at t={t:.3f}. '
                     f'Minimum = {np.min(C_perturbed):.3e}'
                 )
 
         ax[i].set_title(species[i])
         ax[i].set_xlabel(r'$x$')
-        ax[i].set_ylabel(r'$c_i(x,t)$')
+        ax[i].set_ylabel(r'$\Delta c_i(x,t)$')
+        ax[i].ticklabel_format(
+            axis='y',
+            style='sci',
+            scilimits=(0, 0)
+        )
         ax[i].legend(frameon=False)
 
     fig.suptitle(
-        rf'Linearized Concentration Evolution, '
-        rf'$\lambda={lmbd.real:.5f}$, '
+        rf'Linearized Concentration Perturbations, '
+        rf'$\lambda={lmbd:.5g}$, '
+        rf'$\epsilon={epsilon}$'
+    )
+
+    plt.show()
+    
+#%% Plot temporal evolution of concentration perturbations
+
+if __name__ == '__main__' and plot:
+
+    # Perturbation magnitude and dimensionless times
+    epsilon = 0.001
+    lmbd = sol.p[0]
+
+    if abs(lmbd.real) > 1e-12:
+        tau_lmbd = 1/abs(lmbd.real)
+        t_values = tau_lmbd*np.array([0, 0.5, 1, 2, 5])
+    else:
+        t_values = np.array([0, 0.5, 1, 2, 5])
+
+    # Common spatial mesh
+    x_plot = np.unique(np.concatenate([
+        x_eq,
+        sol.x,
+        np.linspace(0.0, 1.0, 2000)
+    ]))
+
+    # Stationary concentrations and spatial eigenfunctions
+    C_eq = eq_sol(x_plot)[:4]
+    C_eigen = sol.sol(x_plot)[:4]
+
+    species = [
+        r'$H^+$',
+        r'$Na^+$',
+        r'$OH^-$',
+        r'$Cl^-$'
+    ]
+
+    fig, ax = plt.subplots(
+        2, 2,
+        figsize=(12, 8),
+        sharex=True,
+        constrained_layout=True
+    )
+
+    ax = ax.ravel()
+
+    for i in range(4):
+
+        # Zero perturbation reference
+        ax[i].axhline(
+            0.0,
+            color='k',
+            linestyle='--',
+            linewidth=2,
+            label='Zero perturbation'
+        )
+
+        for t in t_values:
+
+            # Temporal evolution of the scaled perturbation
+            delta_C = epsilon*np.real(
+                C_eigen[i]*np.exp(lmbd*t)
+            )
+
+            ax[i].plot(
+                x_plot,
+                delta_C,
+                label=rf'$t={t:.3f}$'
+            )
+
+            # Reconstruct total concentration for admissibility check
+            C_perturbed = C_eq[i] + delta_C
+
+            if np.min(C_perturbed) < -1e-8:
+                print(
+                    f'Warning: Negative concentration for '
+                    f'{species[i]} at t={t:.3f}. '
+                    f'Minimum = {np.min(C_perturbed):.3e}'
+                )
+
+        ax[i].set_title(species[i])
+        ax[i].set_xlabel(r'$x$')
+        ax[i].set_ylabel(r'$\epsilon\widetilde{c}_i(x,t)$')
+
+        ax[i].ticklabel_format(
+            axis='y',
+            style='sci',
+            scilimits=(0, 0)
+        )
+
+        ax[i].legend(frameon=False)
+
+    fig.suptitle(
+        rf'Temporal Evolution of Concentration Perturbations, '
+        rf'$\lambda={lmbd:.5g}$, '
         rf'$\epsilon={epsilon}$'
     )
 
