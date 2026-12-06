@@ -1,14 +1,14 @@
 # Fdb version 4
-["biber final_report"] 1796535231.01522 "final_report.bcf" "final_report.bbl" "final_report" 1796535303.37774 0
-  "final_report.bcf" 1796535303.28381 108575 d90c4088cdacf6b464055d016ce1d662 "pdflatex"
+["biber final_report"] 1796535231.01522 "final_report.bcf" "final_report.bbl" "final_report" 1796541930.21648 0
+  "final_report.bcf" 1796541930.12128 108575 d90c4088cdacf6b464055d016ce1d662 "pdflatex"
   "references.bib" 1796528926.3915 1659 5cf6c4b128d02550e74a70f339f6b8bd ""
   (generated)
   "final_report.bbl"
   "final_report.blg"
   (rewritten before read)
-["pdflatex"] 1796535302.12619 "/home/chuan/cuboulder/y4s1/appm5460/final_project/project_report/final_report.tex" "final_report.pdf" "final_report" 1796535303.37803 0
+["pdflatex"] 1796541928.71591 "/home/chuan/cuboulder/y4s1/appm5460/final_project/project_report/final_report.tex" "final_report.pdf" "final_report" 1796541930.21673 0
   "/etc/texmf/web2c/texmf.cnf" 1782238928.38637 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/chuan/cuboulder/y4s1/appm5460/final_project/project_report/final_report.tex" 1796535302.00871 96120 52a6be9711e2bd518a8676b49eaacc70 ""
+  "/home/chuan/cuboulder/y4s1/appm5460/final_project/project_report/final_report.tex" 1796541928.38356 95561 b367c7b2d43484884793dbaf5f52d08a ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -271,12 +271,12 @@
   "figures/pnp_charge_density.png" 1796559710 109517 a3db110eb8c2b3818d664318380bbd0a ""
   "figures/pnp_conductivity.png" 1796559710 179152 48b005fde04b84bcb57fa8475ddef84f ""
   "figures/pnp_current_voltage.png" 1796559710 156966 69c4f3e56e21ef3f835b22ebe7ab5142 ""
-  "final_report.aux" 1796535303.27981 30659 f4645baa864ba99ccccb2727e72b88fb "pdflatex"
+  "final_report.aux" 1796541930.11556 30659 f4645baa864ba99ccccb2727e72b88fb "pdflatex"
   "final_report.bbl" 1796535231.62218 8801 101a26ab7d5f0686fe0045a9bd5d2148 "biber final_report"
-  "final_report.out" 1796535303.28381 4508 fb8fb7a81465f7e02a26eca12fd1f3f4 "pdflatex"
-  "final_report.run.xml" 1796535303.29007 2361 d416dab06439afdeec408c85ccc34343 "pdflatex"
-  "final_report.tex" 1796535302.00871 96120 52a6be9711e2bd518a8676b49eaacc70 ""
-  "final_report.toc" 1796535303.29007 2843 7b8cef1332c819c92990d19e79d78251 "pdflatex"
+  "final_report.out" 1796541930.11556 4508 fb8fb7a81465f7e02a26eca12fd1f3f4 "pdflatex"
+  "final_report.run.xml" 1796541930.1245 2361 d416dab06439afdeec408c85ccc34343 "pdflatex"
+  "final_report.tex" 1796541928.38356 95561 b367c7b2d43484884793dbaf5f52d08a ""
+  "final_report.toc" 1796541930.1245 2843 7b8cef1332c819c92990d19e79d78251 "pdflatex"
   "final_report_setup.tex" 1795739380.08705 8326 c639457ca2cde89ec83ae480447c711c ""
   (generated)
   "final_report.aux"

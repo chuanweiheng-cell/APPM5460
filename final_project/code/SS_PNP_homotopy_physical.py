@@ -112,7 +112,6 @@ data_dir = Path(__file__).resolve().parent / 'data' / 'homotopy' / 'da_sweep'
 save_path = data_dir / f'stationary_pnp_solution_Da_physical.npz'
 
 
-
 #%% Define the system of ODEs for the steady-state PNP equations
 
 def pnp_ode(x, Y, Da, kappa):
