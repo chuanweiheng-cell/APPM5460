@@ -20,7 +20,7 @@ method = 'shift-invert'       # 'LR' or 'shift-invert'
 sigma = 0.0                  # Shift for shift-invert
 plot = True
 
-load_path = Path(__file__).resolve().parent / 'data' / 'stationary_pnp_solution.npz'
+load_path = Path(__file__).resolve().parent / 'data' / 'homotopy' / 'stationary_pnp_solution_Da_1.00e+06.npz'
 
 #%% Load stationary PNP solution
 with np.load(load_path) as data:

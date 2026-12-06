@@ -41,9 +41,6 @@ max_nodes = 100_000
 tol = 1e-4
 verbose = 2
 
-# The spectral solver reads this filename. Only replace on target success.
-data_dir = Path(__file__).resolve().parent / 'data' / 'homotopy'
-save_path = data_dir / 'stationary_pnp_solution.npz'
 
 
 #%% Characteristic scales and dimensionless groups
@@ -97,16 +94,23 @@ kappa = lambda_Debye / L_star
 # Gamma factor
 Gamma = Da * kappa ** 2
 
+# Target values
 Da_target = Da
 kappa_target = kappa
-psi_0_target = psi_0_hat
-psi_L_target = psi_L_hat
+psi_0_target = 0
+psi_L_target = -5
 
 if __name__ == '__main__':
     print(f'Physical Da target: {Da_target:.12e}')
     print(f'Physical kappa target: {kappa_target:.12e}')
-    print(f'Target voltage difference: {phi_0 - phi_L:.6e} V')
+    print(f'Target voltage difference: {phi_star*(psi_0_target - psi_L_target):.6e} V')
     print(f'Gamma target: {Da_target*kappa_target**2:.6e}')
+
+# The spectral solver reads this filename. Only replace on target success.
+data_dir = Path(__file__).resolve().parent / 'data' / 'homotopy' / 'da_sweep'
+# save_path = data_dir / f'stationary_pnp_solution_Da_{Da_target:.2e}.npz'
+save_path = data_dir / f'stationary_pnp_solution_Da_physical.npz'
+
 
 
 #%% Define the system of ODEs for the steady-state PNP equations
