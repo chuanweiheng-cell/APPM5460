@@ -17,6 +17,7 @@ plt.rcParams.update(plot_style)
 
 plot = True
 save_data = False
+save_fig = True
 use_jacobian = True
 
 
@@ -365,7 +366,7 @@ if __name__ == '__main__' and save_data:
     print(f'Data successfully saved to: {save_path}')
 
 
-#%% Plot eigenfunctions
+#%% Plot spatial eigenfunctions
 
 if __name__ == '__main__' and plot:
 
@@ -380,6 +381,7 @@ if __name__ == '__main__' and plot:
          r'$\widehat{c}_{OH^-}$', r'$\widehat{c}_{Cl^-}$')
     ):
         line, = ax[0].plot(x, np.real(C), label=label)
+
         if complex_mode:
             ax[0].plot(x, np.imag(C), '--', color=line.get_color())
 
@@ -387,6 +389,7 @@ if __name__ == '__main__' and plot:
     ax[0].legend(frameon=False)
 
     line, = ax[1].plot(x, np.real(phi), label=r'$\widehat{\phi}$')
+
     if complex_mode:
         ax[1].plot(x, np.imag(phi), '--', color=line.get_color())
 
@@ -394,113 +397,25 @@ if __name__ == '__main__' and plot:
     ax[1].set_ylabel('Potential eigenfunction')
     ax[1].legend(frameon=False)
 
-    fig.suptitle(f'Eigenvalue: {lmbd:.6g}' +
-                 (' (solid: real, dashed: imaginary)' if complex_mode else ''))
-
-    plt.show()
-
-
-
-if __name__ == '__main__' and plot:
-
-    # Perturbation magnitude and dimensionless times
-    epsilon = 0.001
-    lmbd = sol.p[0]
-
-    if abs(lmbd.real) > 1e-12:
-        tau_lmbd = 1/abs(lmbd.real)
-        t_values = tau_lmbd*np.array([0, 0.5, 1, 2, 5])
-    else:
-        t_values = np.array([0, 0.5, 1, 2, 5])
-
-    # Common spatial mesh
-    x_plot = np.unique(np.concatenate([
-        x_eq,
-        sol.x,
-        np.linspace(0.0, 1.0, 2000)
-    ]))
-
-    # Stationary concentrations and eigenfunctions
-    C_eq = eq_sol(x_plot)[:4]
-    C_eigen = sol.sol(x_plot)[:4]
-
-    species = [
-        r'$H^+$',
-        r'$Na^+$',
-        r'$OH^-$',
-        r'$Cl^-$'
-    ]
-
-    fig, ax = plt.subplots(
-        2, 2,
-        figsize=(12, 8),
-        sharex=True,
-        constrained_layout=True
-    )
-
-    ax = ax.ravel()
-
-    for i in range(4):
-
-        # Zero deviation from the stationary solution
-        ax[i].axhline(
-            0.0,
-            color='k',
-            linestyle='--',
-            linewidth=2,
-            label='Stationary solution'
-        )
-
-        for t in t_values:
-
-            # Concentration deviation
-            delta_C = epsilon*np.real(
-                C_eigen[i]*np.exp(lmbd*t)
-            )
-
-            # Reconstructed total concentration
-            C_perturbed = C_eq[i] + delta_C
-
-            ax[i].plot(
-                x_plot,
-                delta_C,
-                label=rf'$t={t:.3f}$'
-            )
-
-            # Check physical admissibility
-            if np.min(C_perturbed) < -1e-8:
-                print(
-                    f'Warning: Negative concentration for '
-                    f'{species[i]} at t={t:.3f}. '
-                    f'Minimum = {np.min(C_perturbed):.3e}'
-                )
-
-        ax[i].set_title(species[i])
-        ax[i].set_xlabel(r'$x$')
-        ax[i].set_ylabel(r'$\Delta c_i(x,t)$')
-        ax[i].ticklabel_format(
-            axis='y',
-            style='sci',
-            scilimits=(0, 0)
-        )
-        ax[i].legend(frameon=False)
-
     fig.suptitle(
-        rf'Linearized Concentration Perturbations, '
-        rf'$\lambda={lmbd:.5g}$, '
-        rf'$\epsilon={epsilon}$'
+        rf'Spatial Eigenfunction Profiles, $\lambda={lmbd:.6g}$'
+        + (' (solid: real, dashed: imaginary)' if complex_mode else '')
     )
 
+    if save_fig:
+        fig.savefig(f'n_{n}_init_guess_eigenfunction_profiles.png')
+
     plt.show()
-    
+
+
 #%% Plot temporal evolution of concentration perturbations
 
 if __name__ == '__main__' and plot:
 
-    # Perturbation magnitude and dimensionless times
     epsilon = 0.001
     lmbd = sol.p[0]
 
+    # Dimensionless characteristic growth or decay time
     if abs(lmbd.real) > 1e-12:
         tau_lmbd = 1/abs(lmbd.real)
         t_values = tau_lmbd*np.array([0, 0.5, 1, 2, 5])
@@ -525,18 +440,13 @@ if __name__ == '__main__' and plot:
         r'$Cl^-$'
     ]
 
-    fig, ax = plt.subplots(
-        2, 2,
-        figsize=(12, 8),
-        sharex=True,
-        constrained_layout=True
-    )
+    fig, ax = plt.subplots(2, 2, figsize=(12, 8),
+                           sharex=True, constrained_layout=True)
 
     ax = ax.ravel()
 
     for i in range(4):
 
-        # Zero perturbation reference
         ax[i].axhline(
             0.0,
             color='k',
@@ -547,10 +457,7 @@ if __name__ == '__main__' and plot:
 
         for t in t_values:
 
-            # Temporal evolution of the scaled perturbation
-            delta_C = epsilon*np.real(
-                C_eigen[i]*np.exp(lmbd*t)
-            )
+            delta_C = epsilon*np.real(C_eigen[i]*np.exp(lmbd*t))
 
             ax[i].plot(
                 x_plot,
@@ -558,7 +465,7 @@ if __name__ == '__main__' and plot:
                 label=rf'$t={t:.3f}$'
             )
 
-            # Reconstruct total concentration for admissibility check
+            # Check physical admissibility
             C_perturbed = C_eq[i] + delta_C
 
             if np.min(C_perturbed) < -1e-8:
@@ -571,13 +478,7 @@ if __name__ == '__main__' and plot:
         ax[i].set_title(species[i])
         ax[i].set_xlabel(r'$x$')
         ax[i].set_ylabel(r'$\epsilon\widetilde{c}_i(x,t)$')
-
-        ax[i].ticklabel_format(
-            axis='y',
-            style='sci',
-            scilimits=(0, 0)
-        )
-
+        ax[i].ticklabel_format(axis='y', style='sci', scilimits=(0, 0))
         ax[i].legend(frameon=False)
 
     fig.suptitle(
@@ -585,5 +486,95 @@ if __name__ == '__main__' and plot:
         rf'$\lambda={lmbd:.5g}$, '
         rf'$\epsilon={epsilon}$'
     )
+
+    if save_fig:
+        fig.savefig(f'n_{n}_init_guess_temporal_evolution_of_perturbations.png')
+
+    plt.show()
+    
+#%% Reconstruct and plot the total concentration profiles
+
+if __name__ == '__main__' and plot:
+
+    epsilon = 0.001
+    lmbd = sol.p[0]
+
+    if abs(lmbd.real) > 1e-12:
+        tau_lmbd = 1.0 / abs(lmbd.real)
+        t_values = tau_lmbd * np.array([0.0, 0.5, 1.0, 2.0, 5.0])
+    else:
+        t_values = np.array([0.0, 0.5, 1.0, 2.0, 5.0])
+
+    # Common plotting mesh
+    x_plot = np.unique(np.concatenate([
+        x_eq,
+        sol.x,
+        np.linspace(0.0, 1.0, 2000)
+    ]))
+
+    # Stationary solution on the plotting mesh
+    Y_eq_plot = eq_sol(x_plot)
+    C_eq = Y_eq_plot[:4]
+
+    # Eigenfunctions on the plotting mesh
+    Y_mode = sol.sol(x_plot)
+    C_hat = Y_mode[:4]
+
+    species = [
+        r'$H^+$',
+        r'$Na^+$',
+        r'$OH^-$',
+        r'$Cl^-$'
+    ]
+
+    fig, ax = plt.subplots(
+        2, 2,
+        figsize=(12, 8),
+        sharex=True,
+        constrained_layout=True
+    )
+
+    ax = ax.ravel()
+
+    for i in range(4):
+
+        # Stationary profile
+        ax[i].plot(
+            x_plot,
+            C_eq[i],
+            'k--',
+            linewidth=2,
+            label='Stationary solution'
+        )
+
+        # Reconstructed total concentration profiles
+        for t in t_values:
+            C_total = C_eq[i] + epsilon * np.real(C_hat[i] * np.exp(lmbd * t))
+
+            ax[i].plot(
+                x_plot,
+                C_total,
+                label=rf'$t={t:.3f}$'
+            )
+
+            if np.min(C_total) < -1e-8:
+                print(
+                    f'Warning: negative concentration for {species[i]} at '
+                    f't={t:.3f}; minimum = {np.min(C_total):.3e}'
+                )
+
+        ax[i].set_title(species[i])
+        ax[i].set_xlabel(r'$x$')
+        ax[i].set_ylabel(r'$c_i(x,t)$')
+        ax[i].legend(frameon=False)
+
+    fig.suptitle(
+        rf'Reconstructed Concentration Profiles, '
+        rf'$\lambda={lmbd.real:.5f}$, '
+        rf'$\epsilon={epsilon}$'
+    )
+    
+    if save_fig:
+        fig.savefig(f'n_{n}_init_guess_reconstructed_concentration_profiles_with_perturbations.png')
 
     plt.show()
