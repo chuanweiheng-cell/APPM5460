@@ -1,0 +1,1455 @@
+% !TeX root = presentation_updated.tex
+% Updated 16:9 presentation; retain presentation_setup.tex and figures/.
+% Compile THIS file, NOT presentation_setup.tex.
+% \documentclass[aspectratio=169,11pt,handout]{beamer}
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{presentation_setup.tex}
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace{1.7cm}
+  {\SlideTitleFont Analyzing Multicomponent Reactive Ion Transport Problems}\par\medskip
+  {\SlideSubtitleFont A Dynamical Systems Approach}\par
+  \vfill
+  {\SlideAuthorFont Chuan}\par
+  {\small\color{Muted}University of Colorado Boulder \quad | \quad \today}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{AI Disclosure}
+  \begin{itemize}
+    \item Learning PDE stability methods (Most valuable)
+    \item Writing
+    \item Coding
+  \end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Background}
+  \begin{itemize}
+    \item<1-> Motivation: existing research
+    \item<2-> What's my research?
+          \begin{itemize}
+            \item<3-> Electrolyte Transport
+            \item<4-> Current goal: electroconvective instability analysis
+          \end{itemize}
+    \item<5-> More than meets the eye
+  \end{itemize}
+
+  \only<3->{\SlideImageAt{10.0}{2.0}{5cm}{gatorade.jpg}}
+
+  \only<4->{\SlideImageAt{10.0}{5.0}{5cm}{vortex.jpg}}
+
+  \only<5->{\SlideImageAt{2.0}{5.25}{6.5cm}{more_than_meets_the_eye.png}}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{More motivation}
+  \vspace{-7em}
+  \only<1->{Additional applications}
+  \begin{itemize}
+    \item<2-> Energy storage applications
+    \item<3-> Studying biological processes
+    \item<4-> Making gatorade tastier??
+  \end{itemize}
+
+  \only<2->{\SlideImageAt{1.5}{4.5}{4cm}{energy_storage.jpg}}
+  \only<3->{\SlideImageAt{5.5}{5.0}{4.5cm}{brain.png}}
+  \only<4->{\SlideImageAt{10.5}{5.0}{4cm}{gatorade_2.png}}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Problem Setup: Domain and Boundary Conditions}
+  \SlideBox{0.85}{1.58}{6.4cm}{%
+    % Reduce vertical spacing around equations
+    \setlength{\abovedisplayskip}{4pt}
+    \setlength{\belowdisplayskip}{6pt}
+    \setlength{\abovedisplayshortskip}{4pt}
+    \setlength{\belowdisplayshortskip}{6pt}
+
+    \textbf{Boundary conditions at $x=0$:}
+    \begin{equation}
+      \begin{aligned}
+        c_{H^+}  & = c_0,    & \qquad c_{Na^+} & = c_s,     \\
+        c_{OH^-} & = 0,      & \qquad c_{Cl^-} & = c_0+c_s, \\
+        \phi     & = \phi_0.
+      \end{aligned}
+      \label{eq:bc_left}
+    \end{equation}
+
+    \textbf{Boundary conditions at $x=L$:}
+    \begin{equation}
+      \begin{aligned}
+        c_{H^+}  & = 0,      & \qquad c_{Cl^-} & = 0,   \\
+        c_{Na^+} & = c_0,    & \qquad c_{OH^-} & = c_0, \\
+        \phi     & = \phi_L.
+      \end{aligned}
+      \label{eq:bc_right}
+    \end{equation}
+
+    \textbf{Initial condition:}
+    \begin{equation}
+      c_i(x,0)=0,\quad 0<x<L,\quad \forall i.
+      \label{eq:initial}
+    \end{equation}
+  }
+
+  \SlideImageAt{8.05}{1.6}{6.9cm}{domain.png}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Problem set up: Governing Equations}
+  \textbf{Poisson–Nernst–Planck Equations:}
+  \begin{align}
+    \frac{\partial c_i}{\partial t}
+     & = -\nabla\cdot\bm{J}_i + R_i, \\
+    \bm{J}_i
+     & = -D_i\left(
+    \nabla c_i
+    + \frac{z_i F}{RT}c_i\nabla\phi
+    \right)                          \\
+    -\varepsilon\nabla^2\phi
+     & = \rho_e
+    = F\sum_i z_i c_i,
+    \label{eq:PNP}
+  \end{align}
+  for $i \in \{H^+, OH^-, Na^+, Cl^-\}$
+  \vspace{1.0em}\par
+  \textbf{Sink term: Bimolecular Reaction (2$^{nd}$ order rate law)}
+  \begin{equation}
+    \begin{aligned}
+      R_{H^+} = R_{OH^-}
+       & = -kc_{H^+}c_{OH^-}, \\
+      R_{Na^+} = R_{Cl^-}
+       & = 0.
+    \end{aligned}
+    \label{eq:reaction}
+  \end{equation}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{The main motivation}
+  \SlideBox{0.85}{1.58}{6.4cm}{%
+    \textbf{Past Results}\par\medskip
+    Formation of electroconvective vortices.\par\medskip
+    \begin{itemize}
+      \item Critical voltage $\Delta\phi^*$
+      \item Eddies form, boosting flux.
+      \item Critical for ion exchange membrane efficiency
+    \end{itemize}}
+  \SlideImageAt{8.05}{1.6}{6.9cm}{membrane_vortex.png}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{The main motivation}
+  \SlideBox{0.85}{1.58}{6.4cm}{%
+    \textbf{Hypothesis}\par\medskip
+    Electroconvective vortices form at acid--base reaction interface.\par\medskip
+    \begin{itemize}
+      \item Critical voltage $\Delta\phi^*$
+      \item Eddies form, boosting flux?
+      \item Generalizes 'membrane phenomenon' to 'membraneless phenomenon'
+    \end{itemize}}
+  \SlideImageAt{8.05}{1.6}{6.9cm}{membraneless_vortex.png}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Existing Work: Nondimensionalization --  Characteristic Scales}
+
+  \textbf{Choice of Characteristic Scales}
+
+  \[
+    \boxed{L^*=L}
+    \qquad
+    \boxed{C^*=\max\{c_0,c_s\}}
+    \qquad
+    \boxed{D^*=\max_i D_i}
+  \]
+
+  \vspace{1em}
+
+  \textbf{Derived Characteristic Scales}
+
+  \[
+    \begin{aligned}
+      \tau   & = \frac{L^2}{D^*},
+             & J^*                & = \frac{D^*C^*}{L},
+             & I^*                & = FJ^*,                                 \\[12pt]
+      \phi^* & = \frac{RT}{F},
+             & \lambda_D          & = \sqrt{\frac{\varepsilon RT}{F^2C^*}}.
+    \end{aligned}
+  \]
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Existing Work: Nondimensionalization}
+
+  \textbf{Nondimensional Variables}
+
+  \[
+    \begin{aligned}
+      \widehat{x}    & = \frac{x}{L},
+                     & \widehat{t}            & = \frac{t}{\tau},
+                     & \widehat{c}_i          & = \frac{c_i}{C^*},
+                     & d_i                    & = \frac{D_i}{D^*},      \\[10pt]
+      \widehat{\phi} & = \frac{\phi}{\phi^*},
+                     & \widehat{\bm{J}}_i     & = \frac{\bm{J}_i}{J^*},
+                     & \widehat{R}_i          & = \frac{\tau R_i}{C^*}.
+    \end{aligned}
+  \]
+
+  \vspace{0.5em}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Damk\"ohler Number}
+      \[
+        \boxed{\mathrm{Da}=\frac{kC^*L^2}{D^*}}
+      \]
+      Reaction relative to diffusion.
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Screening Parameter}
+      \[
+        \boxed{\kappa=\frac{\lambda_D}{L}}
+      \]
+      Debye length relative to domain length.
+    \end{column}
+  \end{columns}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Existing Work: Nondimensional Governing Equations}
+
+  Plugging into GE and dropping the hats,
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.55\textwidth}
+
+      \textbf{Poisson--Nernst--Planck Equations}
+
+      \begin{align*}
+        \frac{\partial c_i}{\partial t}
+         & = -\nabla\cdot\bm{J}_i+R_i,                     \\[8pt]
+        \bm{J}_i
+         & = -d_i\left(\nabla c_i+z_ic_i\nabla\phi\right), \\[8pt]
+        -\kappa^2\nabla^2\phi
+         & = \sum_i z_ic_i.
+      \end{align*}
+
+    \end{column}
+    \begin{column}{0.40\textwidth}
+
+      \textbf{Reaction Kinetics}
+
+      \begin{align*}
+        R_{H^+}=R_{OH^-}
+         & = -\mathrm{Da}\,c_{H^+}c_{OH^-}, \\[8pt]
+        R_{Na^+}=R_{Cl^-}
+         & = 0.
+      \end{align*}
+
+      \vspace{1em}
+
+      \textbf{Spatial Domain}
+      \[
+        x\in[0,1]
+      \]
+
+    \end{column}
+  \end{columns}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Existing Work: Concentration Profiles}
+  \begin{center}
+    \SlideImageAt{1.0}{2.0}{7.0cm}{enp_da_1e6.png}
+    \SlideImageAt{8.5}{2.0}{7.0cm}{enp_da_2e3.png}
+    \SlideTextAt{4.5}{7.0}{6.3cm}{\scriptsize Da=$1\times10^6$}
+    \SlideTextAt{11.5}{7.0}{6.3cm}{\scriptsize Da=$2\times10^2$}
+  \end{center}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Existing Work: Concentration Profiles, 2D!!!}
+  \begin{center}
+    \SlideImageAt{1.0}{2.0}{6.0cm}{2d_individual_species_SS_conc_profile.png}
+    \SlideImageAt{7.5}{2.0}{8.5cm}{2d_reaction_rate_profile.png}
+  \end{center}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Existing Work: Derived Results}
+  \begin{center}
+    \SlideImageAt{1.0}{2.0}{7.0cm}{pnp_charge_density.png}
+    \SlideImageAt{8.5}{2.0}{7.0cm}{pnp_conductivity.png}
+  \end{center}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{The Connection to Dynamical Systems}
+
+  \begin{itemize}
+    \item<1-> Recall our hypothesis: instability near the reaction front.
+
+    \item<2-> Existence of a critical voltage, $\Delta\phi^*$?
+
+    \item<3-> Naturally motivates the study of
+          \begin{itemize}
+            \item Stability of stationary solutions
+            \item Bifurcation theory
+          \end{itemize}
+
+    \item<4-> However, our system is governed by coupled nonlinear PDEs.
+  \end{itemize}
+
+  \uncover<5->{
+    \begin{center}
+      \boxed{\text{How do we extend classical ODE stability theory to PDEs?}}
+    \end{center}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{From ODEs to PDEs: Classical Stability Analysis}
+
+  \only<1->{Consider an autonomous dynamical system:}
+  \uncover<1->{
+    \[
+      \frac{d\bm{u}}{dt}=\bm{f}(\bm{u}),
+      \qquad \bm{u}\in\mathbb{R}^n.
+    \]
+  }
+
+  \uncover<2->{
+    Equilibrium solution:
+    \[
+      \bm{f}(\bm{u}^*)=\bm{0}.
+    \]
+  }
+
+  \uncover<3->{
+    Introduce a small perturbation:
+    \[
+      \bm{u}(t)=\bm{u}^*+\epsilon\bm{v}(t),
+      \qquad 0<\epsilon\ll1.
+    \]
+  }
+
+  \uncover<4->{
+    Linearization about the equilibrium:
+    \[
+      \boxed{\frac{d\bm{v}}{dt}=\bm{J}(\bm{u}^*)\bm{v}}
+    \]
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{From ODEs to PDEs: Eigenvalue Analysis}
+
+  Recall the linearized system:
+  \[
+    \frac{d\bm{v}}{dt}=\bm{J}\bm{v}.
+  \]
+
+  \uncover<2->{
+  Assume an exponential temporal dependence:
+  \[
+    \bm{v}(t)=\bm{w}e^{\lambda t}.
+  \]
+  }
+
+  \uncover<3->{
+    \[
+      \boxed{\bm{J}\bm{w}=\lambda\bm{w}}
+    \]
+  }
+
+  \uncover<4->{
+    \begin{itemize}
+      \item All $\operatorname{Re}(\lambda)<0$: asymptotically stable.
+      \item At least one $\operatorname{Re}(\lambda)>0$: unstable.
+      \item Otherwise: further analysis required.
+    \end{itemize}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{From ODEs to PDEs: The Mathematical Analogy (I)}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Ordinary Differential Equations}
+
+      \[
+        \frac{d\bm{u}}{dt}=\bm{f}(\bm{u})
+      \]
+
+      \uncover<2->{
+        \[
+          \bm{f}(\bm{u}^*)=\bm{0}
+        \]
+      }
+
+      \uncover<4->{
+        \[
+          \bm{u}(t)=\bm{u}^*+\epsilon\bm{v}(t)
+        \]
+      }
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Partial Differential Equations}
+
+      \[
+        \frac{\partial\bm{u}}{\partial t}=\mathcal{F}[\bm{u}]
+      \]
+
+      \uncover<2->{
+        \[
+          \mathcal{F}[\bm{u}^*]=\bm{0}
+        \]
+      }
+
+      \uncover<4->{
+        \[
+          \bm{u}(x,t)=\bm{u}^*(x)+\epsilon\bm{v}(x,t)
+        \]
+      }
+    \end{column}
+  \end{columns}
+
+  \only<3>{
+    \SlideImageAt{9.0}{4.0}{5cm}{enp_da_1e6.png}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{From ODEs to PDEs: The Mathematical Analogy (II)}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Ordinary Differential Equations}
+
+      \vspace{0.5em}
+
+      Linearized system:
+      \[
+        \frac{d\bm{v}}{dt}=\bm{J}\bm{v}
+      \]
+
+      \uncover<2->{
+      \vspace{0.5em}
+
+      Exponential ansatz:
+      \[
+        \bm{v}(t)=\bm{w}e^{\lambda t}
+      \]
+      }
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Partial Differential Equations}
+
+      \vspace{0.5em}
+
+      Linearized system:
+      \[
+        \frac{\partial\bm{v}}{\partial t}=\mathcal{L}\bm{v}
+      \]
+
+      \uncover<2->{
+      \vspace{0.5em}
+
+      Exponential ansatz:
+      \[
+        \bm{v}(x,t)=\bm{w}(x)e^{\lambda t}
+      \]
+      }
+    \end{column}
+  \end{columns}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{From ODEs to PDEs: The Mathematical Analogy (III)}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Ordinary Differential Equations}
+
+      \[
+        \boxed{\bm{J}\bm{w}=\lambda\bm{w}}
+      \]
+
+      Matrix eigenvalue problem
+
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Partial Differential Equations}
+
+      \[
+        \boxed{\mathcal{L}\bm{w}=\lambda\bm{w}}
+      \]
+
+      Differential eigenvalue problem
+
+    \end{column}
+  \end{columns}
+
+  \vspace{1em}
+
+  \uncover<2->{
+    \begin{center}
+      \textbf{Jacobian matrix $\longrightarrow$ Linearized differential operator}
+    \end{center}
+  }
+
+  \uncover<3->{
+    \begin{center}
+      Our objective:
+      \[
+        \boxed{\text{Does there exist an eigenvalue with }
+          \operatorname{Re}(\lambda)>0\text{?}}
+      \]
+    \end{center}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Stability Analysis: SS Governing Equations}
+  \begin{equation}
+    \begin{aligned}
+      0                               & = -\frac{dJ_i^*}{dx}+R_i^*,          \\
+      J_i^*                           & = -d_i\left(
+      \frac{dc_i^*}{dx}
+      +z_ic_i^*\frac{d\phi^*}{dx}
+      \right),                                                               \\
+      R_{H^+}^*=R_{OH^-}^*            & = -\mathrm{Da}\,c_{H^+}^*c_{OH^-}^*, \\
+      R_{Na^+}^*=R_{Cl^-}^*           & = 0,                                 \\
+      -\kappa^2\frac{d^2\phi^*}{dx^2} & = \sum_i z_i c_i^*.
+    \end{aligned}
+    \label{eq:SS_PNP_system}
+  \end{equation}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Stability Analysis: Introducing Perturbations}
+
+  Recall the stationary solutions:
+  \[
+    c_i^*(x),\qquad \phi^*(x).
+  \]
+
+  \only<1>{
+    \SlideImageAt{5.0}{4.0}{6.0cm}{enp_da_1e6.png}
+  }
+
+  \uncover<2->{
+    Introduce small perturbations about the stationary solutions:
+    \begin{equation}
+      \boxed{
+        \begin{aligned}
+          c_i(x,t)  & = c_i^*(x)+\epsilon\widetilde{c}_i(x,t),   \\
+          \phi(x,t) & = \phi^*(x)+\epsilon\widetilde{\phi}(x,t).
+        \end{aligned}
+      }
+    \end{equation}
+  }
+
+  \uncover<3->{
+    \begin{itemize}
+      \item $0<\epsilon\ll1$
+      \item Substitute into governing equations.
+      \item Retain terms up to first order in $\epsilon$.
+    \end{itemize}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Stability Analysis: Linearization of Ionic Transport}
+
+  Substituting the Nernst--Planck equation into the continuity equation,
+
+  \[
+    \frac{\partial c_i}{\partial t}
+    =
+    d_i\frac{\partial^2 c_i}{\partial x^2}
+    +d_iz_i\frac{\partial}{\partial x}
+    \left(c_i\frac{\partial\phi}{\partial x}\right)
+    +R_i.
+  \]
+
+  \uncover<2->{
+    Substituting the perturbation expansions,
+    \[
+      \epsilon\frac{\partial\widetilde{c}_i}{\partial t}
+      =
+      \underbrace{
+        d_i\frac{d^2c_i^*}{dx^2}
+        +d_iz_i\frac{d}{dx}
+        \left(c_i^*\frac{d\phi^*}{dx}\right)
+        +R_i^*
+      }_{=0\text{ by stationarity}}
+      +O(\epsilon).
+    \]
+  }
+
+  \uncover<3->{
+    Retaining the first-order terms,
+    \begin{equation}
+      \boxed{
+        \frac{\partial\widetilde{c}_i}{\partial t}
+        =
+        d_i\frac{\partial^2\widetilde{c}_i}{\partial x^2}
+        +d_iz_i\frac{\partial}{\partial x}
+        \left(
+        \widetilde{c}_i\frac{d\phi^*}{dx}
+        +c_i^*\frac{\partial\widetilde{\phi}}{\partial x}
+        \right)
+        +\widetilde{R}_i
+      }
+    \end{equation}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Stability Analysis: Linearization of Reaction Kinetics}
+
+  Recall the nonlinear reaction kinetics:
+  \[
+    R_{H^+}=R_{OH^-}=-\mathrm{Da}\,c_{H^+}c_{OH^-}.
+  \]
+
+  \uncover<2->{
+    Substituting the perturbation expansions,
+    \[
+      \begin{aligned}
+        R_{H^+}=R_{OH^-}
+         & =
+        \underbrace{-\mathrm{Da}\,c_{H^+}^*c_{OH^-}^*}_{R_{H^+}^*=R_{OH^-}^*}
+        \\
+         & \quad
+        -\epsilon\mathrm{Da}
+        \left(
+        c_{H^+}^*\widetilde{c}_{OH^-}
+        +\widetilde{c}_{H^+}c_{OH^-}^*
+        \right)
+        \\
+         & \quad+O(\epsilon^2).
+      \end{aligned}
+    \]
+  }
+
+  \uncover<3->{
+    \begin{equation}
+      \boxed{
+        \begin{aligned}
+          \widetilde{R}_{H^+}=\widetilde{R}_{OH^-}
+           & =-\mathrm{Da}
+          \left(
+          c_{H^+}^*\widetilde{c}_{OH^-}
+          +\widetilde{c}_{H^+}c_{OH^-}^*
+          \right),         \\
+          \widetilde{R}_{Na^+}=\widetilde{R}_{Cl^-}
+           & =0.
+        \end{aligned}
+      }
+    \end{equation}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Stability Analysis: Poisson's Equation and BCs}
+
+  \textbf{Poisson's equation is inherently linear.}
+
+  \[
+    -\kappa^2\frac{\partial^2\phi}{\partial x^2}
+    =\sum_i z_i c_i.
+  \]
+
+  \uncover<2->{
+    \begin{equation}
+      \boxed{
+        -\kappa^2
+        \frac{\partial^2\widetilde{\phi}}{\partial x^2}
+        =\sum_i z_i\widetilde{c}_i
+      }
+    \end{equation}
+  }
+
+  \uncover<3->{
+    \textbf{Perturbation boundary conditions}
+
+    The prescribed reservoir conditions remain unchanged.
+
+    \begin{equation}
+      \boxed{
+        \begin{aligned}
+          \widetilde{c}_i(0,t)  & =\widetilde{c}_i(1,t)=0,  \\
+          \widetilde{\phi}(0,t) & =\widetilde{\phi}(1,t)=0.
+        \end{aligned}
+      }
+    \end{equation}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Stability Analysis: Linearized PNP System}
+
+  \begin{equation}
+    \boxed{
+      \begin{aligned}
+        \frac{\partial\widetilde{c}_i}{\partial t}
+         & =
+        d_i\frac{\partial^2\widetilde{c}_i}{\partial x^2}
+        +d_iz_i\frac{\partial}{\partial x}
+        \left(
+        \widetilde{c}_i\frac{d\phi^*}{dx}
+        +c_i^*\frac{\partial\widetilde{\phi}}{\partial x}
+        \right)
+        +\widetilde{R}_i,
+        \\[6pt]
+        \widetilde{R}_{H^+}=\widetilde{R}_{OH^-}
+         & =
+        -\mathrm{Da}
+        \left(
+        c_{H^+}^*\widetilde{c}_{OH^-}
+        +\widetilde{c}_{H^+}c_{OH^-}^*
+        \right),
+        \\[6pt]
+        \widetilde{R}_{Na^+}=\widetilde{R}_{Cl^-}
+         & =0,
+        \\[6pt]
+        -\kappa^2\frac{\partial^2\widetilde{\phi}}{\partial x^2}
+         & =\sum_i z_i\widetilde{c}_i.
+      \end{aligned}
+    }
+    \label{eq:linearized_PNP_system}
+  \end{equation}
+
+  \textbf{Homogeneous Boundary Conditions}
+  \[
+    \boxed{
+      \begin{aligned}
+        \widetilde{c}_i(0,t)  & =\widetilde{c}_i(1,t)=0,  \\
+        \widetilde{\phi}(0,t) & =\widetilde{\phi}(1,t)=0.
+      \end{aligned}
+    }
+  \]
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Stability Analysis: Ansatz}
+  \textbf{Normal mode perturbations:}
+  \begin{equation}
+    \begin{aligned}
+      \widetilde{c}_i(x,t)
+       & =\widehat{c}_i(x)e^{\lambda t}  \\
+      \widetilde{\phi}(x,t)
+       & =\widehat{\phi}(x)e^{\lambda t}
+    \end{aligned}
+    \label{eq:normal_mode_ansatz}
+  \end{equation}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Stability Analysis: Differential Eigenvalue Problem}
+
+  Substituting the normal-mode ansatz and cancelling $e^{\lambda t}$,
+
+  \begin{equation}
+    \boxed{
+      \begin{aligned}
+        \lambda\widehat{c}_i
+         & =
+        d_i\frac{d^2\widehat{c}_i}{dx^2}
+        +d_iz_i\frac{d}{dx}
+        \left(
+        \widehat{c}_i\frac{d\phi^*}{dx}
+        +c_i^*\frac{d\widehat{\phi}}{dx}
+        \right)
+        +\widehat{R}_i,
+        \\[6pt]
+        \widehat{R}_{H^+}=\widehat{R}_{OH^-}
+         & =
+        -\mathrm{Da}
+        \left(
+        c_{H^+}^*\widehat{c}_{OH^-}
+        +\widehat{c}_{H^+}c_{OH^-}^*
+        \right),
+        \\[6pt]
+        \widehat{R}_{Na^+}=\widehat{R}_{Cl^-}
+         & =0,
+        \\[6pt]
+        -\kappa^2\frac{d^2\widehat{\phi}}{dx^2}
+         & =\sum_i z_i\widehat{c}_i.
+      \end{aligned}
+    }
+    \label{eq:spectral_PNP_system}
+  \end{equation}
+
+  \textbf{Homogeneous Boundary Conditions}
+  \[
+    \boxed{
+      \begin{aligned}
+        \widehat{c}_i(0)  & =\widehat{c}_i(1)=0,  \\
+        \widehat{\phi}(0) & =\widehat{\phi}(1)=0.
+      \end{aligned}
+    }
+  \]
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Stability Analysis: What Have We Achieved?}
+
+  \begin{center}
+    \textbf{Coupled nonlinear PDE system}
+
+    \[
+      \Big\downarrow\quad\text{Linearization}
+    \]
+
+    \textbf{Coupled linear PDE system}
+
+    \[
+      \Big\downarrow\quad\text{Normal-mode ansatz}
+    \]
+
+    \textbf{Coupled linear ODE eigenvalue problem}
+
+    \[
+      \boxed{\mathcal{L}\bm{w}=\lambda\bm{w}}
+    \]
+  \end{center}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{What's Next?}
+  \begin{itemize}
+    \item Scope: one-dimensional, advection-free PNP system.
+    \item Objective: does there exist $\lambda$ with $\operatorname{Re}(\lambda)>0$?
+    \item Two methods (Numerical)
+          \begin{itemize}
+            \item Numerical Eigenvalue Solution via Boundary-Value Solvers
+            \item Finite Difference Discretization
+          \end{itemize}
+  \end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Numerical Methods: Boundary-Value Formulation (I)}
+
+  Introduce auxiliary variables:
+  \[
+    q_i=\frac{d\widehat{c}_i}{dx},
+    \qquad
+    g=\frac{d\widehat{\phi}}{dx}.
+  \]
+
+  \uncover<2->{
+    \begin{equation}
+      \boxed{
+        \begin{aligned}
+          \frac{d\widehat{c}_i}{dx}
+           & =q_i,                                        \\
+          \frac{dq_i}{dx}
+           & =
+          \frac{\lambda\widehat{c}_i-\widehat{R}_i}{d_i}
+          -z_i\left(
+          q_i\frac{d\phi^*}{dx}
+          +\widehat{c}_i\frac{d^2\phi^*}{dx^2}
+          +g\frac{dc_i^*}{dx}
+          +c_i^*\frac{dg}{dx}
+          \right),                                        \\
+          \frac{d\widehat{\phi}}{dx}
+           & =g,                                          \\
+          \frac{dg}{dx}
+           & =-\frac{1}{\kappa^2}\sum_i z_i\widehat{c}_i.
+        \end{aligned}
+      }
+      \label{eq:spectral_first_order_system}
+    \end{equation}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Numerical Methods: Boundary-Value Formulation (II)}
+
+  Define the state vector:
+  \[
+    \bm{y}=
+    \begin{bmatrix}
+      \widehat{c}_{H^+}  &
+      \widehat{c}_{Na^+} &
+      \widehat{c}_{OH^-} &
+      \widehat{c}_{Cl^-} &
+      \widehat{\phi}     &
+      q_{H^+}            &
+      q_{Na^+}           &
+      q_{OH^-}           &
+      q_{Cl^-}           &
+      g
+    \end{bmatrix}^{T}.
+  \]
+
+  \uncover<2->{
+    \[
+      \boxed{\frac{d\bm{y}}{dx}=\bm{A}(x;\lambda)\bm{y}}
+    \]
+  }
+
+  \uncover<3->{
+    \begin{itemize}
+      \item 10 first-order ODEs.
+      \item 10 homogeneous boundary conditions.
+      \item 1 additional unknown parameter: $\lambda$.
+    \end{itemize}
+  }
+
+  \uncover<4->{
+    Normalization condition:
+    \[
+      \boxed{q_{H^+}(0)=1}
+    \]
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Boundary-Value Method: Initialization}
+
+  Inspired by the classical diffusion equation,
+
+  \[
+    \boxed{
+      \widehat{c}_{H^+}^{(0)}(x)
+      =\frac{\sin(n\pi x)}{n\pi}
+    }
+  \]
+
+  \uncover<2->{
+    \[
+      \widehat{c}_{Cl^-}^{(0)}
+      =-\frac{z_{H^+}}{z_{Cl^-}}\widehat{c}_{H^+}^{(0)},
+      \qquad
+      \widehat{c}_{Na^+}^{(0)}
+      =\widehat{c}_{OH^-}^{(0)}
+      =\widehat{\phi}^{(0)}=0.
+    \]
+  }
+
+  \uncover<3->{
+    Initial eigenvalue guess:
+    \[
+      \boxed{\lambda^{(0)}=-\min_i(d_i)(n\pi)^2}
+    \]
+  }
+
+  \uncover<4->{
+    \begin{center}
+      Three distinct initializations: $n=1,2,3$.
+    \end{center}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[t]{Boundary-Value Results: Spatial Eigenfunctions}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{$n=1$}
+
+      $\lambda=-3.69384$
+
+      \includegraphics[width=\linewidth]{figures/discussion_BVP/n_1_init_guess_eigenfunction_profiles.png}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{$n=2$}
+
+      $\lambda=-15.1084$
+
+      \includegraphics[width=\linewidth]{figures/discussion_BVP/n_2_init_guess_eigenfunction_profiles.png}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{$n=3$}
+
+      $\lambda=-26.5217$
+
+      \includegraphics[width=\linewidth]{figures/discussion_BVP/n_3_init_guess_eigenfunction_profiles.png}
+    \end{column}
+  \end{columns}
+
+  \uncover<2->{
+    \begin{center}
+      Different initial guesses yield distinct eigenpairs.
+    \end{center}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[t]{Boundary-Value Results: Temporal Evolution of Perturbation}
+
+  \[
+    \epsilon\widetilde{c}_i(x,t)
+    =\epsilon\operatorname{Re}
+    \left(\widehat{c}_i(x)e^{\lambda t}\right)
+  \]
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \centering
+      $\lambda=-3.69384$
+
+      \includegraphics[width=\linewidth]{figures/discussion_BVP/n_1_init_guess_temporal_evolution_of_perturbations.png}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      $\lambda=-15.1084$
+
+      \includegraphics[width=\linewidth]{figures/discussion_BVP/n_2_init_guess_temporal_evolution_of_perturbations.png}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      $\lambda=-26.5217$
+
+      \includegraphics[width=\linewidth]{figures/discussion_BVP/n_3_init_guess_temporal_evolution_of_perturbations.png}
+    \end{column}
+  \end{columns}
+
+  \uncover<2->{
+    \begin{center}
+      All three computed eigenmodes decay exponentially.
+    \end{center}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[t]{Boundary-Value Results: Reconstructed Concentrations}
+
+  \[
+    c_i(x,t)\approx c_i^*(x)
+    +\epsilon\operatorname{Re}
+    \left(\widehat{c}_i(x)e^{\lambda t}\right)
+  \]
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \centering
+      $\lambda=-3.69384$
+
+      \includegraphics[width=\linewidth]{figures/discussion_BVP/n_1_init_guess_reconstructed_concentration_profiles_with_perturbations.png}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      $\lambda=-15.1084$
+
+      \includegraphics[width=\linewidth]{figures/discussion_BVP/n_2_init_guess_reconstructed_concentration_profiles_with_perturbations.png}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \centering
+      $\lambda=-26.5217$
+
+      \includegraphics[width=\linewidth]{figures/discussion_BVP/n_3_init_guess_reconstructed_concentration_profiles_with_perturbations.png}
+    \end{column}
+  \end{columns}
+
+  \uncover<2->{
+    \begin{center}
+      Within the linearized approximation,
+      \[
+        c_i(x,t)\longrightarrow c_i^*(x)
+        \qquad\text{as}\qquad t\longrightarrow\infty.
+      \]
+    \end{center}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Boundary-Value Method: Limitations}
+
+  \textbf{What have we established?}
+
+  \[
+    \lambda=-3.69384,\quad -15.1084,\quad -26.5217.
+  \]
+
+  \uncover<2->{
+    \begin{itemize}
+      \item Successfully resolved multiple eigenpairs.
+      \item All computed eigenmodes decay.
+      \item Highly dependent on initialization.
+    \end{itemize}
+  }
+
+  \uncover<3->{
+    \begin{center}
+      \boxed{\text{Have we established spectral stability?}}
+    \end{center}
+  }
+
+  \uncover<4->{
+    \begin{center}
+      \textbf{No! Other eigenvalues may exist.}
+    \end{center}
+  }
+
+  \uncover<5->{
+    \begin{center}
+      Can we approximate multiple eigenvalues simultaneously?
+    \end{center}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Numerical Methods: The Next Approach}
+
+  \begin{center}
+
+    \textbf{Differential Eigenvalue Problem}
+    \[
+      \mathcal{L}\bm{w}=\lambda\bm{w}
+    \]
+
+    \uncover<2->{
+      \[
+        \Big\downarrow\quad\text{Spatial discretization}
+      \]
+
+      \textbf{Matrix Eigenvalue Problem}
+      \[
+        \bm{J}_h\bm{u}=\lambda\bm{u}
+      \]
+    }
+
+    \uncover<3->{
+      Back to familiar territory!
+    }
+
+  \end{center}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Numerical Methods: Finite Difference Discretization (I)}
+
+  Discretize the spatial domain:
+  \[
+    0=x_0<x_1<\cdots<x_N<x_{N+1}=1.
+  \]
+
+  \uncover<2->{
+  Continuous function $\longrightarrow$ Discrete vector
+  \[
+    \widehat{c}_i(x)
+    \quad\longrightarrow\quad
+    \bm{\widehat{c}}_i=
+    \begin{bmatrix}
+      \widehat{c}_{i,1} &
+      \widehat{c}_{i,2} &
+      \cdots            &
+      \widehat{c}_{i,N}
+    \end{bmatrix}^{T}
+    \in\mathbb{C}^N.
+  \]
+  }
+
+  \uncover<3->{
+  For a uniform mesh with spacing $h$,
+  \[
+    \boxed{
+    \left.\frac{df}{dx}\right|_j
+    \approx\frac{f_{j+1}-f_{j-1}}{2h}
+    }
+  \]
+  \[
+    \boxed{
+    \left.\frac{d^2f}{dx^2}\right|_j
+    \approx\frac{f_{j-1}-2f_j+f_{j+1}}{h^2}
+    }
+  \]
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Numerical Methods: Finite Difference Discretization (II)}
+
+  Applying central differences to the spectral transport equation,
+
+  \begin{equation*}
+    \boxed{
+      \begin{aligned}
+        0={} &
+        \left(
+        \frac{1}{h^2}-\frac{z_i(\phi^*)'_j}{2h}
+        \right)\widehat{c}_{i,j-1}
+        +
+        \left(
+        -\frac{2}{h^2}-\frac{\lambda}{d_i}
+        +z_i(\phi^*)''_j
+        \right)\widehat{c}_{i,j}
+        \\[6pt]
+             & +
+        \left(
+        \frac{1}{h^2}+\frac{z_i(\phi^*)'_j}{2h}
+        \right)\widehat{c}_{i,j+1}
+        +\frac{\widehat{R}_{i,j}}{d_i}
+        \\[6pt]
+             & +
+        \left(
+        \frac{z_ic_{i,j}^*}{h^2}
+        -\frac{z_i(c_i^*)'_j}{2h}
+        \right)\widehat{\phi}_{j-1}
+        -\frac{2z_ic_{i,j}^*}{h^2}\widehat{\phi}_j
+        \\[6pt]
+             & +
+        \left(
+        \frac{z_ic_{i,j}^*}{h^2}
+        +\frac{z_i(c_i^*)'_j}{2h}
+        \right)\widehat{\phi}_{j+1}.
+      \end{aligned}
+    }
+  \end{equation*}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Numerical Methods: Matrix Eigenvalue Problem}
+
+  Similarly, discretizing Poisson's equation,
+  \[
+    -\kappa^2
+    \frac{\widehat{\phi}_{j-1}-2\widehat{\phi}_j
+      +\widehat{\phi}_{j+1}}{h^2}
+    =
+    \sum_i z_i\widehat{c}_{i,j}.
+  \]
+
+  \uncover<2->{
+    Assembling the discretized equations and eliminating
+    the electrostatic potential,
+    \[
+      \boxed{\bm{J}_h\bm{u}=\lambda\bm{u}},
+      \qquad
+      \bm{J}_h\in\mathbb{R}^{4N\times4N}.
+    \]
+  }
+
+  \uncover<3->{
+    \begin{center}
+      \textbf{Back to familiar territory!}
+    \end{center}
+  }
+
+  \uncover<4->{
+    \begin{itemize}
+      \item Large-dimensional matrix eigenvalue problem.
+      \item Solved using shift-invert Arnoldi iteration.
+      \item Target eigenvalues near $\sigma=0$.
+    \end{itemize}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[t]{Arnoldi Results: Initial Spectral Investigation}
+
+  \begin{center}
+    $N=2000,\qquad \sigma=0,\qquad 15$ eigenpairs
+  \end{center}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Computed Spectrum}
+
+      \includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{figures/discussion_arnolid/righter_evals_plot.png}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Rightmost Returned Eigenmode}
+
+      \includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{figures/discussion_arnolid/righter_eigenfuncs.png}
+    \end{column}
+  \end{columns}
+
+  \uncover<2->{
+    \[
+      \boxed{\lambda=-1.64786}
+    \]
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Arnoldi Results: A Slower-Decaying Eigenmode}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Boundary-Value Method}
+
+      \[
+        \lambda=-3.69384
+      \]
+
+      \[
+        \frac{1}{|\lambda|}=0.27072
+      \]
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Arnoldi Iteration}
+
+      \[
+        \lambda=-1.64786
+      \]
+
+      \[
+        \frac{1}{|\lambda|}=0.60685
+      \]
+    \end{column}
+  \end{columns}
+
+  \uncover<2->{
+    \begin{center}
+      Characteristic decay time:
+      \[
+        \boxed{2.24\text{ times as long}}
+      \]
+    \end{center}
+  }
+
+  \uncover<3->{
+    \begin{center}
+      Dynamically important eigenmodes may be overlooked by the BVP solver.
+    \end{center}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[t]{Arnoldi Results: Spatial Mesh Convergence}
+
+  \begin{center}
+    \includegraphics[width=0.68\linewidth,height=4.8cm,keepaspectratio]{figures/discussion_arnolid/mesh_convergence.png}
+  \end{center}
+
+  \uncover<2->{
+    \[
+      \boxed{\lambda\approx-1.647956}\qquad (N=64000)
+    \]
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Numerical Verification: BVP vs. Arnoldi}
+
+  \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{ccc}
+      \hline
+      \textbf{BVP}                &
+      \textbf{Arnoldi ($N=1000$)} &
+      \textbf{Arnoldi ($N=64000$)}                              \\
+      \hline
+      $-3.69384$                  & $-3.694232$  & $-3.693841$  \\
+      $-15.1084$                  & $-15.106826$ & $-15.108421$ \\
+      $-26.5217$                  & $-26.519804$ & $-26.521747$ \\
+      \hline
+    \end{tabular}
+  \end{center}
+
+  \uncover<2->{
+    \begin{center}
+      \textbf{Close agreement between the computed eigenvalues.}
+    \end{center}
+  }
+
+  \uncover<3->{
+    \begin{center}
+      However, original eigenpair residuals increase on finer meshes.
+    \end{center}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Arnoldi Iteration: Limitations}
+
+  \textbf{Advantages}
+  \begin{itemize}
+    \item<1-> Simultaneous approximation of multiple eigenpairs.
+    \item<2-> Target specific regions of the spectrum.
+    \item<3-> Efficient approximation of a partial spectrum.
+  \end{itemize}
+
+  \uncover<4->{
+    \textbf{Limitations}
+    \begin{itemize}
+      \item Incomplete spectral coverage.
+      \item Numerical conditioning and residuals.
+    \end{itemize}
+  }
+
+  \uncover<5->{
+    \[
+      \boxed{\text{Spectral stability remains inconclusive.}}
+    \]
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}{Conclusion}
+
+  \textbf{What have we achieved?}
+  \begin{itemize}
+    \item<1-> Extended classical ODE stability methods to the PNP system.
+    \item<2-> Developed two numerical approaches to the eigenvalue problem.
+    \item<3-> Recovered common eigenvalues using both approaches.
+    \item<4-> Identified additional, slower-decaying eigenmodes using Arnoldi iteration.
+  \end{itemize}
+
+  \uncover<5->{
+    \[
+      \boxed{\text{Spectral stability remains inconclusive.}}
+    \]
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Future Work}
+
+  \begin{itemize}
+    \item<1-> Improve numerical conditioning and spectral verification.
+    \item<2-> Extend to higher-dimensional PNP systems with fluid motion.
+    \item<3-> Investigate stability as the applied voltage varies.
+    \item<4-> Investigate the onset of electroconvective instability.
+  \end{itemize}
+
+  \vspace{0.5cm}
+
+  \uncover<5->{
+    \begin{center}
+      \boxed{\text{The question remains: }\textbf{Can an acid--base reaction front mimic a selective membrane?}}
+    \end{center}
+  }
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Questions?}
+
+  \begin{center}
+    \includegraphics[width=0.78\linewidth,height=4.6cm,keepaspectratio]{figures/membraneless_vortex.png}
+
+    \medskip
+    Thank you!
+  \end{center}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}

@@ -24,7 +24,13 @@
 \definecolor{Teal}{HTML}{237C89}
 \definecolor{Muted}{HTML}{5E7179}
 \definecolor{Soft}{HTML}{EFF5F6}
-\graphicspath{{figures/}}
+% Graphics search directories
+\graphicspath{
+  {figures/}
+    {figures/discussion_BVP/}
+}
+
+% Caption formatting
 \captionsetup{font=small,labelfont=bf}
 \newtheorem{theorem}{Theorem}[section]
 \theoremstyle{definition}
@@ -52,16 +58,16 @@
 \newcommand{\DocPageTextAt}[4]{%
   \begin{tikzpicture}[remember picture,overlay]
     \node[anchor=north west,inner sep=0pt,outer sep=0pt]
-      at ([xshift=#1cm,yshift=-#2cm]current page.north west) {%
-        \begin{minipage}[t]{#3}\vspace{0pt}#4\par\end{minipage}};
+    at ([xshift=#1cm,yshift=-#2cm]current page.north west) {%
+      \begin{minipage}[t]{#3}\vspace{0pt}#4\par\end{minipage}};
   \end{tikzpicture}%
 }
 % \DocPageImageAt{X}{Y}{WIDTH}{FILE}
 \newcommand{\DocPageImageAt}[4]{%
   \begin{tikzpicture}[remember picture,overlay]
     \node[anchor=north west,inner sep=0pt,outer sep=0pt]
-      at ([xshift=#1cm,yshift=-#2cm]current page.north west)
-      {\includegraphics[width=#3]{#4}};
+    at ([xshift=#1cm,yshift=-#2cm]current page.north west)
+    {\includegraphics[width=#3]{#4}};
   \end{tikzpicture}%
 }
 
@@ -70,7 +76,7 @@
 % \DocImageAt{X}{Y}{WIDTH}{FILE}
 \newcommand{\DocImageAt}[4]{%
   \node[anchor=north west,inner sep=0pt,outer sep=0pt] at (#1,-#2)
-    {\includegraphics[width=#3]{#4}};%
+  {\includegraphics[width=#3]{#4}};%
 }
 % \DocTextAt{X}{Y}{WIDTH}{TEXT}
 \newcommand{\DocTextAt}[4]{%

@@ -1,0 +1,145 @@
+% BEAMER COOKBOOK | SHARED PREAMBLE ONLY -- do not compile this file.
+% 16:9 canvas, with slide/page origin at top left (X to right, Y down).
+% Blank starter: NO LOGO; custom footers and decorations are OPT-IN.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,graphicx,tabularx}
+\usepackage{mathrsfs} % Script capitals: \mathscr{F}, \mathscr{L}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
+% Recipe 05: list each nested directory explicitly; paths are relative
+% to the compilation working directory. See the graphics-path continuation.
+% Example replacement: \graphicspath{{figures/}{figures/discussion_BVP/}}
+\graphicspath{{figures/}}
+
+\definecolor{CUGold}{HTML}{CFB87C}
+\definecolor{Ink}{HTML}{193848}
+\definecolor{Teal}{HTML}{27778B}
+\definecolor{Muted}{HTML}{526A76}
+\definecolor{Soft}{HTML}{EDF4F5}
+\definecolor{SoftGold}{HTML}{F6F0DF}
+\definecolor{Berry}{HTML}{B65F54}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=Ink,bg=Soft}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{block title}{fg=white,bg=Teal}
+\setbeamercolor{block body}{fg=Ink,bg=Soft}
+\setbeamercolor{alerted text}{fg=Berry}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.65cm,text margin right=0.65cm}
+\setbeamertemplate{frametitle}{%
+ \nointerlineskip
+ \begin{beamercolorbox}[wd=\paperwidth,ht=0.76cm,dp=0.12cm,leftskip=0.65cm]{frametitle}
+   \vspace{0.08cm}\insertframetitle
+ \end{beamercolorbox}%
+ {\color{CUGold}\rule{\paperwidth}{1.2pt}}%
+}
+% Minimal default: only a small slide number; customize with Recipe 21.
+\setbeamertemplate{footline}{%
+ \leavevmode\hbox to \paperwidth{\hfill
+   \scriptsize\color{Muted}\insertframenumber\hspace{0.5cm}}\vskip0.18cm}
+
+% OPTIONAL shared title fonts; edit fontsize{SIZE}{BASELINE} (both pt).
+\newcommand{\SlideTitleFont}{\color{Ink}\fontsize{27}{34}\selectfont\bfseries}
+\newcommand{\SlideSubtitleFont}{\color{Muted}\fontsize{15}{20}\selectfont}
+\newcommand{\SlideAuthorFont}{\color{Ink}\fontsize{12}{17}\selectfont}
+
+% SLIDE-WIDE: X,Y (cm) from PHYSICAL slide upper left; no flow space.
+% \SlideBox{X}{Y}{WIDTH}{CONTENT}
+\newcommand{\SlideBox}[4]{%
+ \begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt]
+   at ([xshift=#1cm,yshift=-#2cm]current page.north west) {%
+    \begin{minipage}[t]{#3}\vspace{0pt}#4\par\end{minipage}};
+ \end{tikzpicture}%
+}
+% \SlideImageAt{X}{Y}{WIDTH}{FILE} : slide-wide image.
+\newcommand{\SlideImageAt}[4]{%
+ \begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt]
+   at ([xshift=#1cm,yshift=-#2cm]current page.north west)
+    {\includegraphics[width=#3]{#4}};
+ \end{tikzpicture}%
+}
+% \SlideTextAt{X}{Y}{WIDTH}{TEXT} : alias emphasizing text wrapping.
+\newcommand{\SlideTextAt}[4]{\SlideBox{#1}{#2}{#3}{#4}}
+\newcommand{\SlideNote}[4]{%
+ \SlideBox{#1}{#2}{#3}{%
+   \begin{beamercolorbox}[sep=0.16cm,rounded=true]{block body}\small #4\end{beamercolorbox}}%
+}
+% Visual alignment reference. Use only during development.
+\newcommand{\SlideGuides}{%
+ \begin{tikzpicture}[remember picture,overlay]
+  \draw[step=1cm,Teal!18,very thin]
+    (current page.south west) grid (current page.north east);
+ \end{tikzpicture}%
+}
+
+% CONTAINER-LOCAL: these MUST be placed INSIDE a TikZ picture/canvas.
+% Coordinates use its own (0,0): positive X right, positive Y down.
+\newcommand{\LocalImageAt}[4]{%
+ \node[anchor=north west,inner sep=0pt,outer sep=0pt] at (#1,-#2)
+   {\includegraphics[width=#3]{#4}};%
+}
+\newcommand{\LocalTextAt}[4]{%
+ \node[anchor=north west,inner sep=0pt,outer sep=0pt] at (#1,-#2) {%
+  \begin{minipage}[t]{#3}\vspace{0pt}#4\par\end{minipage}};%
+}
+% \LocalCanvas{WIDTH_CM}{HEIGHT_CM}{CONTENT} : fixed bounding dimensions.
+% The bounding box reserves size; it is NOT a clipping boundary.
+\newcommand{\LocalCanvas}[3]{%
+ \begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,0) rectangle (#1,-#2);
+  #3
+ \end{tikzpicture}%
+}
+% \LocalAutoCanvas{CONTENT}: intrinsic bounding size from its objects.
+% Explicit origin included to make its upper-left coordinate reproducible.
+\newcommand{\LocalAutoCanvas}[1]{%
+ \begin{tikzpicture}[x=1cm,y=1cm]
+  \path (0,0);#1
+ \end{tikzpicture}%
+}
+% Combine a slide-level position + local self-contained canvas.
+% \SlideLocalCanvasAt{X}{Y}{WIDTH_CM}{HEIGHT_CM}{CONTENT}
+\newcommand{\SlideLocalCanvasAt}[5]{%
+ \SlideBox{#1}{#2}{#3cm}{\LocalCanvas{#3}{#4}{#5}}%
+}
+% One line between specified slide-wide start/end points, using cm.
+\newcommand{\SlideRuleAt}[5]{%
+ \begin{tikzpicture}[remember picture,overlay]
+  \draw[#5,line width=0.7pt]
+   ([xshift=#1cm,yshift=-#2cm]current page.north west) --
+   ([xshift=#3cm,yshift=-#4cm]current page.north west);
+ \end{tikzpicture}%
+}
+
+% OPT-IN logo repeated on ALL frames. Definition is inert until called.
+% \EverySlideLogo{FILE}{X}{Y}{WIDTH}
+\newcommand{\EverySlideLogo}[4]{%
+ \addtobeamertemplate{background canvas}{}{%
+   \IfFileExists{#1}{%
+    \begin{tikzpicture}[remember picture,overlay]
+     \node[anchor=north west,inner sep=0pt,outer sep=0pt]
+      at ([xshift=#2cm,yshift=-#3cm]current page.north west)
+      {\includegraphics[width=#4]{#1}};
+    \end{tikzpicture}%
+   }{\PackageWarning{Beamer Cookbook}{Logo not found: #1}}%
+ }%
+}
+% OPTIONAL repeated footer (entire slide deck). Default stays minimal.
+% \EnableSlideFooter{LEFT TEXT}{RIGHT TEXT}
+\newcommand{\EnableSlideFooter}[2]{%
+ \setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{%
+   \hspace{0.55cm}\scriptsize\color{Muted}#1\hfill
+   \scriptsize\color{Muted}#2\quad\insertframenumber
+   \,/\,\inserttotalframenumber\hspace{0.55cm}}\vskip0.18cm}%
+}
+
+\EnableSlideFooter{APPM 5460 Final Presentation}{CU Boulder APPM Department}

@@ -15,9 +15,9 @@ plt.rcParams.update(plot_style)
 
 #%% Toggle controls
 
-plot = True
+plot = False
 save_data = False
-save_fig = True
+save_fig = False
 use_jacobian = True
 
 
@@ -251,7 +251,7 @@ max_nodes = max(100_000, x.size)
 
 #%% Initial guess for the eigenfunctions
 
-n = 1
+n = 3
 
 C_H_guess = np.sin(n*np.pi*x)/(n*np.pi)
 C_Na_guess = np.zeros_like(x)

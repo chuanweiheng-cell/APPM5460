@@ -1,30 +1,40 @@
 \contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Motivation of Modeling Electrolyte Transport}{2}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}The Set up}{2}{subsection.1.2}%
-\contentsline {subsection}{\numberline {1.3}A Recent Development: Electroconvective Instabilities}{4}{subsection.1.3}%
-\contentsline {subsection}{\numberline {1.4}Existing Work}{5}{subsection.1.4}%
-\contentsline {subsubsection}{\numberline {1.4.1}Nondimensionalization}{5}{subsubsection.1.4.1}%
-\contentsline {subsubsection}{\numberline {1.4.2}Electroneutrality and Zero-Current Assumption}{6}{subsubsection.1.4.2}%
-\contentsline {subsubsection}{\numberline {1.4.3}One-Dimensional Steady Semi-Analytical ENP Solution}{6}{subsubsection.1.4.3}%
-\contentsline {subsubsection}{\numberline {1.4.4}Numerical ENP Solutions}{7}{subsubsection.1.4.4}%
-\contentsline {subsubsection}{\numberline {1.4.5}Numerical PNP Solutions}{8}{subsubsection.1.4.5}%
-\contentsline {subsection}{\numberline {1.5}Connection to Dynamical Systems}{10}{subsection.1.5}%
-\contentsline {section}{\numberline {2}Methods}{11}{section.2}%
-\contentsline {subsection}{\numberline {2.1}From ODEs to PDEs}{11}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Stationary Solutions}{13}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Stability Analysis}{13}{subsection.2.3}%
-\contentsline {subsubsection}{\numberline {2.3.1}Linearization of the Governing Equations}{13}{subsubsection.2.3.1}%
-\contentsline {paragraph}{Linearization of the Ionic Transport Equations}{14}{paragraph*.9}%
-\contentsline {paragraph}{Linearization of the Reaction Kinetics}{14}{paragraph*.10}%
-\contentsline {paragraph}{Linearization of Poisson's Equation}{15}{paragraph*.11}%
-\contentsline {paragraph}{Perturbed Boundary Conditions}{15}{paragraph*.12}%
-\contentsline {subsubsection}{\numberline {2.3.2}Spectral Stability Analysis}{15}{subsubsection.2.3.2}%
-\contentsline {paragraph}{Formulation of the Eigenvalue Problem}{15}{paragraph*.13}%
-\contentsline {paragraph}{Numerical Eigenvalue Solution via Boundary-Value Methods}{16}{paragraph*.14}%
-\contentsline {paragraph}{Finite Difference Discretization of the Eigenvalue Problem}{18}{paragraph*.15}%
-\contentsline {paragraph}{Numerical Eigenvalue Solution via Arnoldi Iteration}{27}{paragraph*.16}%
-\contentsline {section}{\numberline {3}Results and Discussion}{29}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Numerical Eigenvalue Problem via Boundary-Value Methods}{29}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Finite Difference Discretization and Arnoldi Iteration}{30}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Bifurcation Analysis}{30}{subsection.3.3}%
-\contentsline {section}{\numberline {4}Conclusion}{31}{section.4}%
+\contentsline {subsection}{\numberline {1.1}Motivation of Modeling Electrolyte Transport}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}The Set up}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}A Recent Development: Electroconvective Instabilities}{5}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Existing Work}{6}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}Nondimensionalization}{6}{subsubsection.1.4.1}%
+\contentsline {subsubsection}{\numberline {1.4.2}Electroneutrality and Zero-Current Assumption}{7}{subsubsection.1.4.2}%
+\contentsline {subsubsection}{\numberline {1.4.3}One-Dimensional Steady Semi-Analytical ENP Solution}{7}{subsubsection.1.4.3}%
+\contentsline {subsubsection}{\numberline {1.4.4}Numerical ENP Solutions}{8}{subsubsection.1.4.4}%
+\contentsline {subsubsection}{\numberline {1.4.5}Numerical PNP Solutions}{9}{subsubsection.1.4.5}%
+\contentsline {subsection}{\numberline {1.5}Connection to Dynamical Systems}{11}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Methods}{12}{section.2}%
+\contentsline {subsection}{\numberline {2.1}From ODEs to PDEs}{12}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Stationary Solutions}{14}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Stability Analysis}{14}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Linearization of the Governing Equations}{14}{subsubsection.2.3.1}%
+\contentsline {paragraph}{Linearization of the Ionic Transport Equations}{15}{paragraph*.7}%
+\contentsline {paragraph}{Linearization of the Reaction Kinetics}{15}{paragraph*.8}%
+\contentsline {paragraph}{Linearization of Poisson's Equation}{16}{paragraph*.9}%
+\contentsline {paragraph}{Perturbed Boundary Conditions}{16}{paragraph*.10}%
+\contentsline {subsubsection}{\numberline {2.3.2}Spectral Stability Analysis}{16}{subsubsection.2.3.2}%
+\contentsline {paragraph}{Formulation of the Eigenvalue Problem}{16}{paragraph*.11}%
+\contentsline {paragraph}{Numerical Eigenvalue Solution via Boundary-Value Solvers}{17}{paragraph*.12}%
+\contentsline {paragraph}{Finite Difference Discretization of the Eigenvalue Problem}{19}{paragraph*.13}%
+\contentsline {paragraph}{Numerical Eigenvalue Solution via Arnoldi Iteration}{28}{paragraph*.14}%
+\contentsline {section}{\numberline {3}Results and Discussion}{30}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Numerical Eigenvalue Problem via Boundary-Value Methods}{31}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Initialization of the Boundary-Value Solver}{31}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Physical and Nondimensional Parameters}{31}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}Computed Eigenvalues and Numerical Convergence}{33}{subsubsection.3.1.3}%
+\contentsline {subsubsection}{\numberline {3.1.4}Comparison of the Computed Eigenmodes}{33}{subsubsection.3.1.4}%
+\contentsline {subsubsection}{\numberline {3.1.5}Spatial Eigenfunctions}{34}{subsubsection.3.1.5}%
+\contentsline {subsubsection}{\numberline {3.1.6}Temporal Evolution of Concentration Perturbations}{34}{subsubsection.3.1.6}%
+\contentsline {subsubsection}{\numberline {3.1.7}Reconstructed Concentration Profiles}{35}{subsubsection.3.1.7}%
+\contentsline {subsubsection}{\numberline {3.1.8}Limitations of the Boundary-Value Methodology}{36}{subsubsection.3.1.8}%
+\contentsline {subsection}{\numberline {3.2}Finite Difference Discretization and Arnoldi Iteration}{36}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Initial Spectral Investigation}{36}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Spatial Mesh Convergence}{37}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Verification Against the Boundary-Value Methodology}{38}{subsubsection.3.2.3}%
+\contentsline {section}{\numberline {4}Conclusion}{39}{section.4}%
